@@ -221,7 +221,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeProgram
 
 function workoutExerciseHTML(ex,old=[]){
   const labels=ex.unilateral?'<div class="side-labels"><span></span><span>Left</span><span>Right</span></div>':'';
-  const inputs=Array.from({length:ex.sets},(_,i)=>{const item=old[i];const field=(side,value)=>`<input type="number" min="0" max="10000" step="${ex.unit.startsWith('sec')?'0.1':'1'}" inputmode="decimal" aria-label="${esc(ex.name)} set ${i+1}${side?` ${side}`:''}" data-ex="${ex.id}" data-set="${i}" ${side?`data-side="${side}"`:''} value="${value??''}" placeholder="—">`;return `<div class="set-row ${ex.unilateral?'sides':''}"><span>SET ${i+1}</span>${ex.unilateral?field('left',item?.left)+field('right',item?.right):field('',item)}</div>`}).join('');
+  const inputs=Array.from({length:Math.max(3,ex.sets)},(_,i)=>{const item=old[i];const field=(side,value)=>`<input type="number" min="0" max="10000" step="${ex.unit.startsWith('sec')?'0.1':'1'}" inputmode="decimal" aria-label="${esc(ex.name)} set ${i+1}${side?` ${side}`:''}" data-ex="${ex.id}" data-set="${i}" ${side?`data-side="${side}"`:''} value="${value??''}" placeholder="—">`;return `<div class="set-row ${ex.unilateral?'sides':''}"><span>SET ${i+1}</span>${ex.unilateral?field('left',item?.left)+field('right',item?.right):field('',item)}</div>`}).join('');
   return `<article class="exercise" data-exercise-card="${ex.id}"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div class="exercise-info"><span class="eyebrow">${esc(ex.unit)}</span><h2>${esc(ex.name)}</h2><span class="exercise-target">TARGET · ${ex.sets} × ${esc(ex.target)}</span><p>${esc(ex.cue)}</p></div><div class="set-grid">${labels}${inputs}</div>${ex.id==='d4e1'?squatPickerHTML(ex.levelId):''}</article>`;
 }
 function renderWorkout(){
@@ -237,7 +237,7 @@ function renderWorkout(){
 function switchWorkoutPistolLevel(next){
   if(next===workoutPistolLevel)return;
   const current=exerciseAtLevel(state.program[3].exercises[0],workoutPistolLevel);
-  const draft=Array.from({length:current.sets},()=>current.unilateral?{left:null,right:null}:null);
+  const draft=Array.from({length:Math.max(3,current.sets)},()=>current.unilateral?{left:null,right:null}:null);
   main.querySelectorAll('[data-ex="d4e1"][data-set]').forEach(input=>{const value=input.value===''?null:Number(input.value),i=Number(input.dataset.set);if(current.unilateral)draft[i][input.dataset.side]=value;else draft[i]=value});
   workoutPistolDrafts[workoutPistolLevel]=draft;
   workoutPistolLevel=next;localStorage.setItem('pistolLevel',next);

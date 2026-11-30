@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Standing single-arm spring expander row with one handle secured under the foot">
+  <rect width="400" height="400" fill="#f7f5ef"/>
+  <path d="M55 345h290" stroke="#95bdb0" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="209" cy="76" r="27" fill="#c9906b"/>
+  <path d="M208 105l-28 106 52 11 21-107z" fill="#19394b"/>
+  <path d="M181 208l-28 129M229 219l72 116" stroke="#19394b" stroke-width="27" stroke-linecap="round"/>
+  <path d="M138 341h38M284 340h42" stroke="#263442" stroke-width="17" stroke-linecap="round"/>
+  <path d="M186 129l-57 62 18 39M249 133l38 57-31 32" fill="none" stroke="#c9906b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 221l-84 113" stroke="#168184" stroke-width="5"/>
+  <path d="M251 227l-11 8 11 8-11 8 11 8-11 8 11 8-11 8 11 8-11 8 11 8-11 8" fill="none" stroke="#eaa15c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M243 218l27 9M153 334l31 0" stroke="#263442" stroke-width="12" stroke-linecap="round"/>
+</svg>
