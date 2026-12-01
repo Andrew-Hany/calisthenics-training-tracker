@@ -107,7 +107,7 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .training-bar-item:hover .training-bar,.training-bar-item:focus-visible .training-bar{filter:brightness(.88)}
 .training-bar-label{padding-top:10px;color:var(--muted);font-size:11px;white-space:nowrap}
 @media(max-width:760px){.training-chart-panel{padding:21px 17px}.training-chart-head{align-items:flex-start;flex-direction:column;gap:17px}.training-metric-controls{width:100%;justify-content:space-between}.training-metric-button{flex:1;justify-content:center;padding:9px 6px;font-size:11px}.training-chart-subhead{margin:18px 0 22px}.training-chart-subhead strong{font-size:29px}.training-plot{grid-template-columns:25px minmax(0,1fr);gap:8px}.training-bar-area{gap:3px}.training-bar-label{font-size:9px}.training-bar-label.phone-hide{visibility:hidden}.training-average-line span{font-size:9px;padding:3px 5px}}
-@media(max-width:410px){.training-metric-button{gap:4px;font-size:10px}.training-metric-icon{font-size:17px}.training-period-controls button{padding:7px 11px}}
+@media(max-width:410px){.training-metric-button{gap:4px;font-size:11px}.training-metric-icon{font-size:17px}.training-period-controls button{padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){.training-metric-button,.training-bar{transition:none}}
 
 /* Static phone view: the source app remains unchanged. */
