@@ -112,5 +112,22 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 @media(max-width:410px){.training-metric-button{gap:4px;font-size:11px}.training-metric-icon{font-size:17px}.training-period-controls button{padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){.training-metric-button,.training-bar{transition:none}}
 
+#muscle-panel{margin:18px 0}
+.muscle-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,54px);align-items:center}
+.muscle-figures,.muscle-key{display:flex;align-items:center;justify-content:center;gap:10px}
+.muscle-figures figure{margin:0;text-align:center;width:45%;max-width:160px;color:var(--muted)}
+.muscle-figures svg{width:100%;display:block}
+.muscle-figures [data-muscle]{cursor:pointer}
+.muscle-figures [aria-pressed=true],.muscle-figures g:focus-visible{stroke:#203d40;stroke-width:1.2}
+.muscle-key{font-size:.8rem;color:var(--muted);gap:4px}
+.muscle-key i{width:16px;height:9px;border-radius:2px}
+.muscle-layout select{margin-left:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit}
+.muscle-info>strong{display:block;margin:14px 0;color:var(--teal);font:normal 26px Georgia,serif}
+@media(max-width:650px){.muscle-layout{grid-template-columns:1fr}.muscle-figures figure{max-width:118px}}
+.muscle-weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:18px}
+.muscle-weeks>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px}
+.muscle-weeks i{display:block;width:60%;background:var(--teal);border-radius:3px 3px 0 0}
+.muscle-weeks small{padding-top:4px;text-align:center;border-top:1px solid var(--line);width:100%}
+
 /* Static phone view: the source app remains unchanged. */
 #home-run-log,#home-cal-open,#cal-log,#run-log,#ride-log,#ride-feature-log,#overlay-log,.edit-cal,.edit-run,.edit-ride,.edit-activity,.edit-endurance{display:none!important}

@@ -205,6 +205,128 @@ function paceSeconds(value){const match=String(value||'').match(/^(\d+):(\d{2})$
 function paceLabel(seconds){return `${Math.floor(seconds/60)}:${String(Math.round(seconds)%60).padStart(2,'0')}`}
 function weekly5kPace(weeks){const first=weekStart(yearAnchor());first.setDate(first.getDate()-77);return weeks.map((week,i)=>{const start=new Date(first);start.setDate(start.getDate()+i*7);const end=new Date(start);end.setDate(end.getDate()+7);const values=state.runs.filter(r=>{const d=new Date(`${r.date}T12:00:00`);return inSelectedYear(r)&&d>=start&&d<end}).map(r=>{const split=paceSeconds(r.bestPaces?.['5km']);return split??(Math.abs(r.distanceKm-5)<=.075?Math.round(r.durationSeconds/r.distanceKm):null)}).filter(Number.isFinite);return {...week,pace:values.length?Math.min(...values):null}})}
 function weeklyLine(weeks,key,color,unit,lowerIsBetter=false){const values=weeks.map((week,i)=>({i,value:week[key]})).filter(p=>Number.isFinite(p.value));if(!values.length)return `<div class="chart-empty"><strong>No ${esc(unit)} logged yet</strong><small>This chart fills in as you save activities.</small></div>`;if(key==='cal'&&!values.some(p=>p.value>0))return `<div class="chart-empty"><strong>No calisthenics workouts yet</strong><small>Each saved workout will add a point to this weekly trend.</small></div>`;const numbers=values.map(p=>p.value),lo=Math.min(...numbers),hi=Math.max(...numbers),span=Math.max(hi-lo,lowerIsBetter?30:1),min=Math.max(0,lo-span*.15),max=hi+span*.15,w=640,h=210,left=42,right=16,top=20,bottom=38;const xy=p=>({x:left+(w-left-right)*p.i/11,y:top+(h-top-bottom)*(lowerIsBetter?(p.value-min)/(max-min):1-(p.value-min)/(max-min))});const coords=values.map(xy);const label=v=>lowerIsBetter?paceLabel(v):String(Math.round(v));const points=coords.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="${color}" tabindex="0" data-chart-tip="Week of ${esc(weeks[values[i].i].label)} · ${label(values[i].value)}${lowerIsBetter?'/km':' workouts'}"/>`).join('');const lines=[];for(let i=1;i<values.length;i++){if(values[i].i===values[i-1].i+1){const a=coords[i-1],b=coords[i];lines.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`)}}return `<div class="weekly-line"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(unit)} by week"><line x1="${left}" y1="${top}" x2="${w-right}" y2="${top}" class="grid-line"/><line x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}" class="grid-line"/><text x="2" y="${top+4}" class="axis-label">${label(lowerIsBetter?min:max)}</text><text x="2" y="${h-bottom+4}" class="axis-label">${label(lowerIsBetter?max:min)}</text>${lines.join('')}${points}${weeks.map((week,i)=>`<text x="${left+(w-left-right)*i/11}" y="${h-7}" text-anchor="middle" class="axis-label">${week.label}</text>`).join('')}</svg></div>`}
+const muscleRules = [
+  [/diamond push/i,'Triceps','Chest'], [/pike push|planche/i,'Shoulders','Triceps','Abs'],
+  [/scapular push/i,'Serratus','Shoulders'], [/push-up/i,'Chest','Triceps','Shoulders'],
+  [/expander rows/i,'Lats','Upper back','Biceps'], [/pull-apart|snow angel|shoulder hurdles|prone w/i,'Upper back','Shoulders'],
+  [/wall angel/i,'Serratus','Upper back'], [/back extension/i,'Lower back','Glutes'],
+  [/bicycle|side plank/i,'Obliques','Abs'], [/bird dog/i,'Lower back','Glutes','Abs'],
+  [/leg raises|l-sit|pike compression/i,'Hip flexors','Abs'], [/crunch|hollow body|dead bug|plank/i,'Abs'],
+  [/squat|lunge/i,'Quads','Glutes'], [/glute bridge/i,'Glutes','Hamstrings'],
+  [/walkout/i,'Hamstrings','Glutes'], [/calf/i,'Calves'], [/adductor/i,'Inner thighs'], [/abduction/i,'Glutes']
+];
+// Each path describes the left half of a paired muscle region in the same body coordinates.
+const muscleShapes = {
+  Shoulders:'M35 44 Q24 44 24 61 Q31 61 39 48Z',
+  Chest:'M49 49 Q43 45 37 48 L31 60 Q38 69 49 63Z',
+  Biceps:'M26 61 Q20 67 21 81 Q28 78 31 63Z',
+  Serratus:'M32 64 L39 68 L38 77 L33 74Z',
+  Abs:'M49 67 Q42 65 40 71 L41 89 Q44 97 49 99Z',
+  Obliques:'M33 76 L39 79 L40 96 L34 91Z',
+  'Hip flexors':'M33 93 L43 100 L45 110 Q37 106 33 100Z',
+  Quads:'M32 104 Q38 105 42 114 L38 145 Q28 137 30 117Z',
+  'Inner thighs':'M44 108 L49 113 Q45 137 40 142Z',
+  'Upper back':'M44 38 L49 42 L49 70 Q40 64 34 52 L38 46Z',
+  Lats:'M32 62 Q38 65 46 72 L40 87 Q34 82 32 68Z',
+  'Lower back':'M46 74 L49 74 L49 97 L39 95Z',
+  Triceps:'M26 61 Q31 62 29 69 L23 82 Q19 76 26 61Z',
+  Glutes:'M35 96 Q43 93 49 99 L49 111 Q43 120 32 112Z',
+  Hamstrings:'M32 115 Q38 119 45 115 L39 145 Q31 143 32 115Z',
+  Calves:'M33 150 Q40 148 39 161 L33 180 Q28 169 33 150Z'
+};
+function renderMuscleMap(){
+  const logs=groupActivities().filter(inSelectedYear);
+  const anchor=yearAnchor();
+  const end=weekStart(anchor);
+  const weeks=Array.from({length:8},(_,i)=>{
+    const date=new Date(end);
+    date.setDate(date.getDate()+(i-7)*7);
+    return localISO(date);
+  });
+  const muscles=Object.fromEntries(Object.keys(muscleShapes).map(name=>[name,{
+    score:0, days:new Set(), loggedWeeks:new Set(), comparisons:new Map()
+  }]));
+  for(const activity of logs){
+    const week=localISO(weekStart(activity.date));
+    for(const exercise of activityExercises(activity)){
+      const sets=(activity.sets[exercise.id]||[]).filter(v=>typeof v==='number'?v>0:v?.left>0||v?.right>0).length;
+      if(!sets)continue;
+      const rule=muscleRules.find(([pattern])=>pattern.test(exercise.name));
+      if(!rule)continue;
+      rule.slice(1).forEach((name,index)=>{
+        const muscle=muscles[name], credit=sets*(index===0?1:0.5);
+        muscle.score+=credit;
+        muscle.days.add(activity.date);
+        muscle.loggedWeeks.add(week);
+        const unit=exercise.unit.startsWith('sec')?'seconds':'reps';
+        (activity.sets[exercise.id]||[]).forEach((set,setIndex)=>{
+          const springs=activity.springs?.[exercise.id]?.[setIndex];
+          const sides=typeof set==='number'?[['both',set]]:Object.entries(set||{});
+          for(const [side,value] of sides){
+            if(!(value>0))continue;
+            if(exercise.springLoad && !springs)continue;
+            const key=JSON.stringify([exercise.name,unit,side,springs??null]);
+            if(!muscle.comparisons.has(key))muscle.comparisons.set(key,new Map());
+            const best=muscle.comparisons.get(key);
+            best.set(week,Math.max(best.get(week)||0,value));
+          }
+        });
+      });
+    }
+  }
+  const ranked=Object.keys(muscles).sort((a,b)=>muscles[b].score-muscles[a].score);
+  const peak=muscles[ranked[0]].score;
+  const shades=['#e1e6e3','#b2d8ca','#70b8a4','#328e83','#105c60'];
+  const color=name=>shades[peak?Math.ceil(4*muscles[name].score/peak):0];
+  const half='M50 37 L44 36 Q44 42 34 44 Q26 43 23 54 L18 76 L11 96 Q6 105 9 109 Q12 113 15 104 L20 98 L27 82 L32 70 Q33 84 32 94 Q27 107 29 123 L32 146 Q28 157 30 171 L31 183 L27 189 Q25 194 36 192 L39 187 L39 179 L43 157 L44 147 L49 119 L50 116Z';
+  function figure(front){
+    const regions=front?['Shoulders','Chest','Biceps','Serratus','Abs','Obliques','Hip flexors','Quads','Inner thighs']:['Shoulders','Upper back','Lats','Lower back','Triceps','Glutes','Hamstrings','Calves'];
+    const pair=path=>`<path d="${path}"/><path transform="translate(100 0) scale(-1 1)" d="${path}"/>`;
+    return `<figure><svg viewBox="3 5 94 192" aria-label="${front?'Front':'Back'} muscle map"><g fill="#e1e6e3">${pair(half)}<ellipse cx="50" cy="24" rx="10" ry="14"/></g>${regions.map(name=>`<g role="button" tabindex="0" data-muscle="${name}" aria-label="${name}, ${muscles[name].score} set credits" fill="${color(name)}" stroke="white" stroke-width=".65">${pair(muscleShapes[name])}</g>`).join('')}</svg><figcaption>${front?'Front':'Back'}</figcaption></figure>`;
+  }
+  const panel=$('#muscle-panel');
+  panel.innerHTML=`<div class="panel-head"><h2>Muscle load</h2><span class="panel-sub">Calisthenics · ${selectedYear}</span></div><div class="muscle-layout"><div><div class="muscle-figures">${figure(true)}${figure(false)}</div><p class="muscle-key">Fewer ${shades.map(c=>`<i style="background:${c}"></i>`).join('')} More sets</p></div><div><label>Muscle <select>${ranked.map(name=>`<option>${name}</option>`).join('')}</select></label><div class="muscle-info" aria-live="polite"></div></div></div>`;
+  const select=panel.querySelector('select');
+  function choose(name){
+    select.value=name;
+    panel.querySelectorAll('[data-muscle]').forEach(g=>g.setAttribute('aria-pressed',String(g.dataset.muscle===name)));
+    const muscle=muscles[name];
+    const short=date=>new Date(date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const history=weeks.map(week=>{
+      const previous=new Date(week+'T12:00:00');
+      previous.setDate(previous.getDate()-7);
+      const prior=localISO(previous);
+      let matched=0, improved=0, lower=0;
+      for(const best of muscle.comparisons.values()){
+        if(!best.has(week)||!best.has(prior))continue;
+        matched++;
+        if(best.get(week)>best.get(prior))improved++;
+        if(best.get(week)<best.get(prior))lower++;
+      }
+      return {week,matched,improved,lower,trained:muscle.loggedWeeks.has(week)};
+    });
+    const latest=history.at(-1);
+    const summary=latest.matched
+      ? `${latest.improved} of ${latest.matched} matched best sets improved`
+      : latest.trained?'No matching sets last week':'No sets logged this week';
+    const bars=history.map(({week,matched,improved,lower,trained})=>{
+      const percent=matched?Math.round(100*improved/matched):0;
+      const label=matched?percent+'%':trained?'•':'–';
+      const description=matched?`${improved} improved, ${matched-improved-lower} unchanged, ${lower} lower`:trained?'Logged, no comparison':'No sets logged';
+      return `<div tabindex="0" aria-label="${short(week)}: ${description}" title="${description}"><b>${label}</b><i style="height:${percent*.55}px"></i><small>${short(week)}</small></div>`;
+    }).join('');
+    panel.querySelector('.muscle-info').innerHTML=`<p class="small-muted">Week of ${short(latest.week)}${anchor===todayISO()?' so far':''}</p>
+      <strong>${summary}</strong><p>Share of best sets improving vs. the previous week</p>
+      <div class="muscle-weeks" aria-label="Eight weeks of best-set progress">${bars}</div>
+      <small>• Logged without a match &nbsp; – No sets</small>
+      <details><summary>How progress is measured</summary><p>A higher best set means more reps or a longer hold for the same exercise, variation and side. Expander sets must have the same recorded spring count. Each matching comparison counts once.</p><p>${muscle.days.size} training days in ${selectedYear}</p></details>`;
+  }
+  select.onchange=()=>choose(select.value);
+  panel.onclick=e=>{const target=e.target.closest('[data-muscle]');if(target)choose(target.dataset.muscle)};
+  panel.onkeydown=e=>{if(e.target.dataset.muscle&&['Enter',' '].includes(e.key)){e.preventDefault();choose(e.target.dataset.muscle)}};
+  choose(ranked[0]);
+}
+
 function renderHome(){
   vo2Selection=[];
   paceSelection=[];
@@ -224,7 +346,9 @@ function renderHome(){
   main.innerHTML=`${todaysWorkouts}<div class="page-head"><div><div class="eyebrow">YOUR TRAINING, OVER TIME</div><h1>Training story</h1><p>Calisthenics, running, cycling and VO₂ max.</p></div></div>
     <section class="metrics"><div class="metric"><span class="metric-label">Activities</span><strong>${entries.length}</strong><small>All three sports</small></div><div class="metric"><span class="metric-label">Calisthenics</span><strong>${activities.length}</strong><small>Workouts logged</small></div><div class="metric"><span class="metric-label">Running</span><strong>${runKm.toFixed(1)}<small> km</small></strong><small>${runs.length} runs</small></div><div class="metric"><span class="metric-label">Cycling</span><strong>${rideKm.toFixed(1)}<small> km</small></strong><small>${rides.length} rides</small></div></section>
     <section class="story-grid">${chartPanel('VO₂ max',`${vo2Raw.length} readings · weekly average · ${selectedYear}`,lineChart(vo2,'#be7950','VO₂ max','mL/kg/min'),'vo2-feature')}${trainingChartPanel()}${chartPanel('5 km pace',`${pacePoints.length} weeks with a 5 km effort · ${selectedYear}`,paceLineChart(pacePoints),'pace-feature')}</section>
+    <section id="muscle-panel" class="panel story-panel"></section>
     <section class="best-grid"><section class="panel"><div class="panel-head"><h2>Calisthenics bests</h2><span class="panel-sub">Best set · ${selectedYear===2026?'starting scores included':selectedYear+' sessions only'}</span></div><div class="best-list">${strength}</div></section><section class="panel"><div class="panel-head"><h2>Running bests</h2><span class="panel-sub">Fastest logged effort at each distance</span></div><div class="best-list">${runningBests()}</div><p class="small-muted">Times use recorded splits or a full run at that distance.</p></section></section><p class="small-muted dashboard-note">VO₂ max includes Apple Health estimates and any values you enter when logging a run or ride.</p>`;
+  renderMuscleMap();
   updateTrainingChart();
   $('#training-chart').addEventListener('click',event=>{const metric=event.target.closest('[data-training-metric]'),period=event.target.closest('[data-training-period]');if(metric){trainingMetric=metric.dataset.trainingMetric;localStorage.setItem('trainingMetric',trainingMetric)}else if(period){trainingPeriod=period.dataset.trainingPeriod;localStorage.setItem('trainingPeriod',trainingPeriod)}else return;updateTrainingChart()});
   $('#home-cal-plan').addEventListener('click',()=>todayDay?openProgramDay(todayDay.day):nav('calisthenics'));
