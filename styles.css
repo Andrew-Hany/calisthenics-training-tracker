@@ -96,7 +96,9 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .training-metric-button:focus-visible,.training-period-controls button:focus-visible,.training-bar-item:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .training-plot{display:grid;grid-template-columns:42px minmax(0,1fr);gap:13px;min-width:0}
 .training-y-axis{height:220px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;color:var(--muted);font-size:11px;line-height:1}
-.training-bar-area{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;height:250px;min-width:0}
+.training-bar-area{position:relative;display:grid;grid-template-columns:repeat(var(--bar-count,12),minmax(0,1fr));gap:7px;height:250px;min-width:0}
+.training-bar-area.week{gap:2px}
+.training-bar-area.week .training-bar{max-width:18px;border-radius:3px 3px 0 0}
 .training-gridline{position:absolute;left:0;right:0;border-top:1px dashed #dce5e1;pointer-events:none}
 .training-gridline.top{top:0}.training-gridline.middle{top:110px}.training-gridline.bottom{top:220px;border-top-style:solid}
 .training-average-line{position:absolute;left:0;right:0;z-index:2;border-top:2px dashed #1d5f60;pointer-events:none}
@@ -106,7 +108,7 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .training-bar{width:100%;max-width:52px;border-radius:6px 6px 0 0;transition:height .25s ease,filter .15s ease}
 .training-bar-item:hover .training-bar,.training-bar-item:focus-visible .training-bar{filter:brightness(.88)}
 .training-bar-label{padding-top:10px;color:var(--muted);font-size:11px;white-space:nowrap}
-@media(max-width:760px){.training-chart-panel{padding:21px 17px}.training-chart-head{align-items:flex-start;flex-direction:column;gap:17px}.training-metric-controls{width:100%;justify-content:space-between}.training-metric-button{flex:1;justify-content:center;padding:9px 6px;font-size:11px}.training-chart-subhead{margin:18px 0 22px}.training-chart-subhead strong{font-size:29px}.training-plot{grid-template-columns:25px minmax(0,1fr);gap:8px}.training-bar-area{gap:3px}.training-bar-label{font-size:9px}.training-bar-label.phone-hide{visibility:hidden}.training-average-line span{font-size:9px;padding:3px 5px}}
+@media(max-width:760px){.training-chart-panel{padding:21px 17px}.training-chart-head{align-items:flex-start;flex-direction:column;gap:17px}.training-metric-controls{width:100%;justify-content:space-between}.training-metric-button{flex:1;justify-content:center;padding:9px 6px;font-size:11px}.training-chart-subhead{margin:18px 0 22px}.training-chart-subhead strong{font-size:29px}.training-plot{grid-template-columns:25px minmax(0,1fr);gap:8px}.training-bar-area{gap:3px}.training-bar-label{font-size:9px}.training-average-line span{font-size:9px;padding:3px 5px}#training-chart-plot.weekly{overflow-x:auto;scrollbar-width:thin}#training-chart-plot.weekly .training-plot{min-width:970px}}
 @media(max-width:410px){.training-metric-button{gap:4px;font-size:11px}.training-metric-icon{font-size:17px}.training-period-controls button{padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){.training-metric-button,.training-bar{transition:none}}
 
