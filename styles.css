@@ -141,5 +141,12 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .anatomy-legend b:before{content:'';display:inline-block;width:.7em;height:.7em;background:#12686a;border-radius:50%;margin-right:5px}
 .anatomy-legend p+p b:before{background:#e5a464}
 
+.anatomy-sheet{box-sizing:border-box;width:min(94vw,480px);max-height:88dvh;margin:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+.anatomy-sheet::backdrop{background:rgba(12,28,41,.65)}
+.anatomy-sheet header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.anatomy-sheet h2{margin:0;font:normal 23px/1.15 Georgia,serif}
+.anatomy-sheet header button{border:1px solid var(--line);border-radius:50%;width:44px;height:44px;flex:none;background:white;color:var(--ink);font-size:24px}
+.anatomy-sheet .exercise-anatomy-body{margin:0}
+
 /* Static phone view: the source app remains unchanged. */
 #home-run-log,#home-cal-open,#cal-log,#run-log,#ride-log,#ride-feature-log,#overlay-log,.edit-cal,.edit-run,.edit-ride,.edit-activity,.edit-endurance{display:none!important}

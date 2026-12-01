@@ -259,6 +259,28 @@ document.addEventListener('click',event=>{
   const toggle=event.target.closest('.anatomy-toggle');
   if(!toggle)return;
   const panel=document.getElementById(toggle.getAttribute('aria-controls'));
+  if(window.matchMedia('(max-width:760px)').matches){
+    const sheet=document.createElement('dialog');
+    sheet.className='anatomy-sheet';
+    sheet.setAttribute('aria-labelledby','anatomy-sheet-title');
+    const title=toggle.firstChild.textContent.trim();
+    sheet.innerHTML=`<header><h2 id="anatomy-sheet-title">${esc(title)}</h2><button type="button" aria-label="Close muscle map" autofocus>×</button></header>`;
+    const figures=panel.cloneNode(true);
+    figures.removeAttribute('id');
+    figures.hidden=false;
+    sheet.append(figures);
+    document.body.append(sheet);
+    sheet.querySelector('button').onclick=()=>sheet.close();
+    sheet.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
+    sheet.addEventListener('close',()=>{
+      sheet.remove();
+      toggle.setAttribute('aria-expanded','false');
+      toggle.focus({preventScroll:true});
+    },{once:true});
+    toggle.setAttribute('aria-expanded','true');
+    sheet.showModal();
+    return;
+  }
   panel.hidden=!panel.hidden;
   toggle.setAttribute('aria-expanded',String(!panel.hidden));
 });
