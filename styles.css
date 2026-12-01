@@ -128,20 +128,18 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .muscle-weeks>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px}
 .muscle-weeks i{display:block;width:60%;background:var(--teal);border-radius:3px 3px 0 0}
 .muscle-weeks small{padding-top:4px;text-align:center;border-top:1px solid var(--line);width:100%}
-.exercise-anatomy>summary{cursor:pointer;list-style:none}
-.exercise-anatomy>summary::-webkit-details-marker{display:none}
-.exercise-anatomy>summary span{font-size:.8rem;color:var(--teal);font-weight:700}
-.exercise-anatomy>summary span::after{content:' ▾'}
-.exercise-anatomy[open]>summary span::after{content:' ▴'}
-.exercise-anatomy-body{padding:10px;margin:8px 0;background:#f6f8f6;border-radius:12px}
+.anatomy-toggle{display:block;color:inherit;text-align:start;padding:0;border:0;background:transparent;font:inherit;cursor:pointer;min-height:44px}
+.anatomy-toggle span{display:flex;align-items:center;gap:7px;margin-top:5px;color:var(--teal);font:700 .8rem/1.5 system-ui,sans-serif}
+.anatomy-toggle span::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.anatomy-toggle[aria-expanded=true] span::after{transform:rotate(225deg)}
+.exercise-anatomy-body{grid-column:1/-1;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#f6f8f6}
+.exercise-anatomy-body[hidden]{display:none}
 .exercise-anatomy-body .muscle-figures{gap:clamp(8px,2vw,24px)}
 .exercise-anatomy-body .muscle-figures figure{width:44%;max-width:180px;font-size:.9rem}
-@media(max-width:760px){
-  .overlay-exercise:has(.exercise-anatomy[open])>div:has(>.exercise-anatomy),
-  .exercise:has(.exercise-anatomy[open])>.exercise-info{grid-column:1/-1}
-}
-.exercise-anatomy-body p b:before{content:'';display:inline-block;width:.7em;height:.7em;background:#12686a;border-radius:50%;margin-right:5px}
-.exercise-anatomy-body p+p b:before{background:#e5a464}
+.anatomy-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.anatomy-legend p{margin:0}
+.anatomy-legend b:before{content:'';display:inline-block;width:.7em;height:.7em;background:#12686a;border-radius:50%;margin-right:5px}
+.anatomy-legend p+p b:before{background:#e5a464}
 
 /* Static phone view: the source app remains unchanged. */
 #home-run-log,#home-cal-open,#cal-log,#run-log,#ride-log,#ride-feature-log,#overlay-log,.edit-cal,.edit-run,.edit-ride,.edit-activity,.edit-endurance{display:none!important}

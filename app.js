@@ -240,16 +240,28 @@ function bodyMuscleFigure(front,color,attributes){
     const pair=path=>`<path d="${path}"/><path transform="translate(100 0) scale(-1 1)" d="${path}"/>`;
     return `<figure><svg viewBox="3 5 94 192" aria-label="${front?'Front':'Back'} muscle map"><g fill="#e1e6e3">${pair(half)}<ellipse cx="50" cy="24" rx="10" ry="14"/></g>${regions.map(name=>`<g ${attributes(name)} fill="${color(name)}" stroke="white" stroke-width=".65">${pair(muscleShapes[name])}</g>`).join('')}</svg><figcaption>${front?'Front':'Back'}</figcaption></figure>`;
   }
-function exerciseMuscleTitle(ex,tag){
+function exerciseAnatomy(ex,tag){
   const mapping=muscleRules.find(([pattern])=>pattern.test(ex.name));
-  if(!mapping)return `<${tag}>${esc(ex.name)}</${tag}>`;
+  const title=esc(ex.name);
+  if(!mapping)return {heading:`<${tag}>${title}</${tag}>`, panel:''};
+  const id=`anatomy-${tag}-${esc(ex.id)}`;
   const [,main,...helpers]=mapping;
   const color=name=>name===main?'#12686a':helpers.includes(name)?'#e5a464':'#e1e6e3';
   const figure=front=>bodyMuscleFigure(front,color,()=> '');
-  return `<details class="exercise-anatomy"><summary><${tag}>${esc(ex.name)}</${tag}><span>Muscle map</span></summary>
-    <div class="exercise-anatomy-body"><div class="muscle-figures">${figure(true)}${figure(false)}</div>
-    <p><b>Main</b> ${main}</p>${helpers.length?`<p><b>Assisting</b> ${helpers.join(', ')}</p>`:''}</div></details>`;
+  const heading=`<${tag}><button type="button" class="anatomy-toggle" aria-controls="${id}" aria-expanded="false">
+    ${title}<span>Muscle map</span></button></${tag}>`;
+  const panel=`<div id="${id}" class="exercise-anatomy-body" hidden>
+    <div class="muscle-figures">${figure(true)}${figure(false)}</div>
+    <div class="anatomy-legend"><p><b>Main</b> ${main}</p>${helpers.length?`<p><b>Assisting</b> ${helpers.join(', ')}</p>`:''}</div></div>`;
+  return {heading,panel};
 }
+document.addEventListener('click',event=>{
+  const toggle=event.target.closest('.anatomy-toggle');
+  if(!toggle)return;
+  const panel=document.getElementById(toggle.getAttribute('aria-controls'));
+  panel.hidden=!panel.hidden;
+  toggle.setAttribute('aria-expanded',String(!panel.hidden));
+});
 function renderMuscleMap(){
   const logs=groupActivities().filter(inSelectedYear);
   const anchor=yearAnchor();
@@ -386,7 +398,7 @@ function exerciseGroupHTML(day,section,index,content,mode){
   return `<details class="exercise-group ${mode}-group" data-group="${esc(section.id)}" ${index===0?'open':''}><summary><span class="group-number">${String(index+1).padStart(2,'0')}</span><span class="group-summary"><small>GROUP ${String(index+1).padStart(2,'0')}</small><strong>${esc(section.title)}</strong><span>${esc(section.description)}</span></span><span class="group-side"><b>${count} exercises</b>${mode==='log'?`<em class="exercise-group-progress">0 / ${count} logged</em>`:''}</span><span class="group-chevron" aria-hidden="true">⌄</span></summary><div class="group-content">${content}</div></details>`;
 }
 function programSectionsHTML(day,selected){return daySections(day).map((section,index)=>{
-  const cards=section.exercises.map((base,i)=>{const ex=exerciseAtLevel(base,selected);return `<article class="overlay-exercise"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div><span class="eyebrow">${String(i+1).padStart(2,'0')} · ${esc(ex.unit)}</span>${exerciseMuscleTitle(ex,'h3')}<p>${esc(ex.cue)}</p></div><strong>${ex.sets} × ${esc(ex.target)}</strong>${ex.id==='d4e1'?squatPickerHTML(selected):''}</article>`}).join('');
+  const cards=section.exercises.map((base,i)=>{const ex=exerciseAtLevel(base,selected), anatomy=exerciseAnatomy(ex,'h3');return `<article class="overlay-exercise"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div><span class="eyebrow">${String(i+1).padStart(2,'0')} · ${esc(ex.unit)}</span>${anatomy.heading}<p>${esc(ex.cue)}</p></div><strong>${ex.sets} × ${esc(ex.target)}</strong>${anatomy.panel}${ex.id==='d4e1'?squatPickerHTML(selected):''}</article>`}).join('');
   return exerciseGroupHTML(day,section,index,`<div class="overlay-exercises">${cards}</div>`,'plan');
 }).join('')}
 function openProgramDay(number){
@@ -411,7 +423,8 @@ function workoutExerciseHTML(ex,old=[],oldSprings=[]){
   const springClass=ex.springLoad?(ex.unilateral?' spring-sides':' spring-reps'):'';
   const labels=ex.springLoad?`<div class="side-labels${springClass}"><span></span>${ex.unilateral?'<span>Left reps</span><span>Right reps</span>':'<span>Reps</span>'}<span>Springs used</span></div>`:ex.unilateral?'<div class="side-labels"><span></span><span>Left</span><span>Right</span></div>':'';
   const inputs=Array.from({length:Math.max(3,ex.sets)},(_,i)=>{const item=old[i];const field=(side,value)=>`<input type="number" min="0" max="10000" step="${ex.unit.startsWith('sec')?'0.1':'1'}" inputmode="decimal" aria-label="${esc(ex.name)} set ${i+1}${side?` ${side} reps`:''}" data-ex="${ex.id}" data-set="${i}" ${side?`data-side="${side}"`:''} value="${value??''}" placeholder="—">`;const spring=ex.springLoad?`<input type="number" min="1" max="5" step="1" inputmode="numeric" aria-label="${esc(ex.name)} set ${i+1} springs used" data-spring-ex="${ex.id}" data-spring-set="${i}" value="${oldSprings[i]??''}" placeholder="1–5">`:'';return `<div class="set-row ${ex.unilateral?'sides':''}${springClass}"><span>SET ${i+1}</span>${ex.unilateral?field('left',item?.left)+field('right',item?.right):field('',item)}${spring}</div>`}).join('');
-  return `<article class="exercise" data-exercise-card="${ex.id}"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div class="exercise-info"><span class="eyebrow">${esc(ex.unit)}</span>${exerciseMuscleTitle(ex,'h2')}<span class="exercise-target">TARGET · ${ex.sets} × ${esc(ex.target)}</span><p>${esc(ex.cue)}</p></div><div class="set-grid">${labels}${inputs}</div>${ex.id==='d4e1'?squatPickerHTML(ex.levelId):''}</article>`;
+  const anatomy=exerciseAnatomy(ex,'h2');
+  return `<article class="exercise" data-exercise-card="${ex.id}"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div class="exercise-info"><span class="eyebrow">${esc(ex.unit)}</span>${anatomy.heading}<span class="exercise-target">TARGET · ${ex.sets} × ${esc(ex.target)}</span><p>${esc(ex.cue)}</p></div><div class="set-grid">${labels}${inputs}</div>${anatomy.panel}${ex.id==='d4e1'?squatPickerHTML(ex.levelId):''}</article>`;
 }
 function updateWorkoutGroupProgress(){
   main.querySelectorAll('.log-group').forEach(group=>{
