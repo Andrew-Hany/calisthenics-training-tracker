@@ -149,5 +149,15 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .anatomy-sheet .exercise-anatomy-body{margin:0}
 .progress-filters{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}.progress-filters button[aria-pressed=true]{background:var(--navy);color:white}
 
+@media(max-width:760px){
+  .mobile-nav{inset:auto 0 max(8px,env(safe-area-inset-bottom)) 0;margin-inline:auto;box-sizing:border-box;width:min(350px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:5px;border:1px solid #d5dfdc;border-radius:32px;background:rgba(252,253,251,.96);box-shadow:0 4px 18px #172f3424}
+  .mobile-nav button{display:grid;place-items:center;min-height:44px;padding:0;border-radius:24px;color:#51636b;touch-action:manipulation}
+  .mobile-nav button[aria-current=page]{color:#106966;background:#dceee7}
+  .mobile-nav button:focus-visible{outline:2px solid #106966;outline-offset:-2px}
+  .mobile-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  @supports(backdrop-filter:blur(16px)){.mobile-nav{background:rgba(250,252,249,.88);backdrop-filter:blur(16px)}}
+}
+
 /* Static phone view: the source app remains unchanged. */
 #home-run-log,#home-cal-open,#cal-log,#run-log,#ride-log,#ride-feature-log,#overlay-log,.edit-cal,.edit-run,.edit-ride,.edit-activity,.edit-endurance{display:none!important}
