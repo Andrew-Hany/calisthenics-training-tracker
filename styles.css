@@ -128,6 +128,15 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .muscle-weeks>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px}
 .muscle-weeks i{display:block;width:60%;background:var(--teal);border-radius:3px 3px 0 0}
 .muscle-weeks small{padding-top:4px;text-align:center;border-top:1px solid var(--line);width:100%}
+.exercise-anatomy>summary{cursor:pointer;list-style:none}
+.exercise-anatomy>summary::-webkit-details-marker{display:none}
+.exercise-anatomy>summary span{font-size:.8rem;color:var(--teal);font-weight:700}
+.exercise-anatomy>summary span::after{content:' ▾'}
+.exercise-anatomy[open]>summary span::after{content:' ▴'}
+.exercise-anatomy-body{padding:10px;margin:8px 0;background:#f6f8f6;border-radius:12px}
+.exercise-anatomy-body figure{max-width:80px;font-size:.75rem}
+.exercise-anatomy-body p b:before{content:'';display:inline-block;width:.7em;height:.7em;background:#12686a;border-radius:50%;margin-right:5px}
+.exercise-anatomy-body p+p b:before{background:#e5a464}
 
 /* Static phone view: the source app remains unchanged. */
 #home-run-log,#home-cal-open,#cal-log,#run-log,#ride-log,#ride-feature-log,#overlay-log,.edit-cal,.edit-run,.edit-ride,.edit-activity,.edit-endurance{display:none!important}

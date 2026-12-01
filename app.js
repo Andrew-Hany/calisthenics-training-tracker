@@ -234,6 +234,22 @@ const muscleShapes = {
   Hamstrings:'M32 115 Q38 119 45 115 L39 145 Q31 143 32 115Z',
   Calves:'M33 150 Q40 148 39 161 L33 180 Q28 169 33 150Z'
 };
+function bodyMuscleFigure(front,color,attributes){
+  const half='M50 37 L44 36 Q44 42 34 44 Q26 43 23 54 L18 76 L11 96 Q6 105 9 109 Q12 113 15 104 L20 98 L27 82 L32 70 Q33 84 32 94 Q27 107 29 123 L32 146 Q28 157 30 171 L31 183 L27 189 Q25 194 36 192 L39 187 L39 179 L43 157 L44 147 L49 119 L50 116Z';
+  const regions=front?['Shoulders','Chest','Biceps','Serratus','Abs','Obliques','Hip flexors','Quads','Inner thighs']:['Shoulders','Upper back','Lats','Lower back','Triceps','Glutes','Hamstrings','Calves'];
+    const pair=path=>`<path d="${path}"/><path transform="translate(100 0) scale(-1 1)" d="${path}"/>`;
+    return `<figure><svg viewBox="3 5 94 192" aria-label="${front?'Front':'Back'} muscle map"><g fill="#e1e6e3">${pair(half)}<ellipse cx="50" cy="24" rx="10" ry="14"/></g>${regions.map(name=>`<g ${attributes(name)} fill="${color(name)}" stroke="white" stroke-width=".65">${pair(muscleShapes[name])}</g>`).join('')}</svg><figcaption>${front?'Front':'Back'}</figcaption></figure>`;
+  }
+function exerciseMuscleTitle(ex,tag){
+  const mapping=muscleRules.find(([pattern])=>pattern.test(ex.name));
+  if(!mapping)return `<${tag}>${esc(ex.name)}</${tag}>`;
+  const [,main,...helpers]=mapping;
+  const color=name=>name===main?'#12686a':helpers.includes(name)?'#e5a464':'#e1e6e3';
+  const figure=front=>bodyMuscleFigure(front,color,()=> '');
+  return `<details class="exercise-anatomy"><summary><${tag}>${esc(ex.name)}</${tag}><span>Muscle map</span></summary>
+    <div class="exercise-anatomy-body"><div class="muscle-figures">${figure(true)}${figure(false)}</div>
+    <p><b>Main</b> ${main}</p>${helpers.length?`<p><b>Assisting</b> ${helpers.join(', ')}</p>`:''}</div></details>`;
+}
 function renderMuscleMap(){
   const logs=groupActivities().filter(inSelectedYear);
   const anchor=yearAnchor();
@@ -278,12 +294,7 @@ function renderMuscleMap(){
   const peak=muscles[ranked[0]].score;
   const shades=['#e1e6e3','#b2d8ca','#70b8a4','#328e83','#105c60'];
   const color=name=>shades[peak?Math.ceil(4*muscles[name].score/peak):0];
-  const half='M50 37 L44 36 Q44 42 34 44 Q26 43 23 54 L18 76 L11 96 Q6 105 9 109 Q12 113 15 104 L20 98 L27 82 L32 70 Q33 84 32 94 Q27 107 29 123 L32 146 Q28 157 30 171 L31 183 L27 189 Q25 194 36 192 L39 187 L39 179 L43 157 L44 147 L49 119 L50 116Z';
-  function figure(front){
-    const regions=front?['Shoulders','Chest','Biceps','Serratus','Abs','Obliques','Hip flexors','Quads','Inner thighs']:['Shoulders','Upper back','Lats','Lower back','Triceps','Glutes','Hamstrings','Calves'];
-    const pair=path=>`<path d="${path}"/><path transform="translate(100 0) scale(-1 1)" d="${path}"/>`;
-    return `<figure><svg viewBox="3 5 94 192" aria-label="${front?'Front':'Back'} muscle map"><g fill="#e1e6e3">${pair(half)}<ellipse cx="50" cy="24" rx="10" ry="14"/></g>${regions.map(name=>`<g role="button" tabindex="0" data-muscle="${name}" aria-label="${name}, ${muscles[name].score} set credits" fill="${color(name)}" stroke="white" stroke-width=".65">${pair(muscleShapes[name])}</g>`).join('')}</svg><figcaption>${front?'Front':'Back'}</figcaption></figure>`;
-  }
+  const figure=front=>bodyMuscleFigure(front,color,name=>`role="button" tabindex="0" data-muscle="${name}" aria-label="${name}, ${muscles[name].score} set credits"`);
   const panel=$('#muscle-panel');
   panel.innerHTML=`<div class="panel-head"><h2>Muscle load</h2><span class="panel-sub">Calisthenics · ${selectedYear}</span></div><div class="muscle-layout"><div><div class="muscle-figures">${figure(true)}${figure(false)}</div><p class="muscle-key">Fewer ${shades.map(c=>`<i style="background:${c}"></i>`).join('')} More sets</p></div><div><label>Muscle <select>${ranked.map(name=>`<option>${name}</option>`).join('')}</select></label><div class="muscle-info" aria-live="polite"></div></div></div>`;
   const select=panel.querySelector('select');
@@ -375,7 +386,7 @@ function exerciseGroupHTML(day,section,index,content,mode){
   return `<details class="exercise-group ${mode}-group" data-group="${esc(section.id)}" ${index===0?'open':''}><summary><span class="group-number">${String(index+1).padStart(2,'0')}</span><span class="group-summary"><small>GROUP ${String(index+1).padStart(2,'0')}</small><strong>${esc(section.title)}</strong><span>${esc(section.description)}</span></span><span class="group-side"><b>${count} exercises</b>${mode==='log'?`<em class="exercise-group-progress">0 / ${count} logged</em>`:''}</span><span class="group-chevron" aria-hidden="true">⌄</span></summary><div class="group-content">${content}</div></details>`;
 }
 function programSectionsHTML(day,selected){return daySections(day).map((section,index)=>{
-  const cards=section.exercises.map((base,i)=>{const ex=exerciseAtLevel(base,selected);return `<article class="overlay-exercise"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div><span class="eyebrow">${String(i+1).padStart(2,'0')} · ${esc(ex.unit)}</span><h3>${esc(ex.name)}</h3><p>${esc(ex.cue)}</p></div><strong>${ex.sets} × ${esc(ex.target)}</strong>${ex.id==='d4e1'?squatPickerHTML(selected):''}</article>`}).join('');
+  const cards=section.exercises.map((base,i)=>{const ex=exerciseAtLevel(base,selected);return `<article class="overlay-exercise"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div><span class="eyebrow">${String(i+1).padStart(2,'0')} · ${esc(ex.unit)}</span>${exerciseMuscleTitle(ex,'h3')}<p>${esc(ex.cue)}</p></div><strong>${ex.sets} × ${esc(ex.target)}</strong>${ex.id==='d4e1'?squatPickerHTML(selected):''}</article>`}).join('');
   return exerciseGroupHTML(day,section,index,`<div class="overlay-exercises">${cards}</div>`,'plan');
 }).join('')}
 function openProgramDay(number){
@@ -400,7 +411,7 @@ function workoutExerciseHTML(ex,old=[],oldSprings=[]){
   const springClass=ex.springLoad?(ex.unilateral?' spring-sides':' spring-reps'):'';
   const labels=ex.springLoad?`<div class="side-labels${springClass}"><span></span>${ex.unilateral?'<span>Left reps</span><span>Right reps</span>':'<span>Reps</span>'}<span>Springs used</span></div>`:ex.unilateral?'<div class="side-labels"><span></span><span>Left</span><span>Right</span></div>':'';
   const inputs=Array.from({length:Math.max(3,ex.sets)},(_,i)=>{const item=old[i];const field=(side,value)=>`<input type="number" min="0" max="10000" step="${ex.unit.startsWith('sec')?'0.1':'1'}" inputmode="decimal" aria-label="${esc(ex.name)} set ${i+1}${side?` ${side} reps`:''}" data-ex="${ex.id}" data-set="${i}" ${side?`data-side="${side}"`:''} value="${value??''}" placeholder="—">`;const spring=ex.springLoad?`<input type="number" min="1" max="5" step="1" inputmode="numeric" aria-label="${esc(ex.name)} set ${i+1} springs used" data-spring-ex="${ex.id}" data-spring-set="${i}" value="${oldSprings[i]??''}" placeholder="1–5">`:'';return `<div class="set-row ${ex.unilateral?'sides':''}${springClass}"><span>SET ${i+1}</span>${ex.unilateral?field('left',item?.left)+field('right',item?.right):field('',item)}${spring}</div>`}).join('');
-  return `<article class="exercise" data-exercise-card="${ex.id}"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div class="exercise-info"><span class="eyebrow">${esc(ex.unit)}</span><h2>${esc(ex.name)}</h2><span class="exercise-target">TARGET · ${ex.sets} × ${esc(ex.target)}</span><p>${esc(ex.cue)}</p></div><div class="set-grid">${labels}${inputs}</div>${ex.id==='d4e1'?squatPickerHTML(ex.levelId):''}</article>`;
+  return `<article class="exercise" data-exercise-card="${ex.id}"><img src="assets/${esc(ex.image)}" alt="${esc(ex.name)}"><div class="exercise-info"><span class="eyebrow">${esc(ex.unit)}</span>${exerciseMuscleTitle(ex,'h2')}<span class="exercise-target">TARGET · ${ex.sets} × ${esc(ex.target)}</span><p>${esc(ex.cue)}</p></div><div class="set-grid">${labels}${inputs}</div>${ex.id==='d4e1'?squatPickerHTML(ex.levelId):''}</article>`;
 }
 function updateWorkoutGroupProgress(){
   main.querySelectorAll('.log-group').forEach(group=>{
