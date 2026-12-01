@@ -164,6 +164,7 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
   .training-metric-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .training-metric-controls .training-metric-button{min-width:0;flex-direction:column;gap:2px;min-height:44px}
 }
+.anatomy-legend p.stabilizer b:before{background:#7989b3}
 
 /* Static phone view: the source app remains unchanged. */
 #home-run-log,#home-cal-open,#cal-log,#run-log,#ride-log,#ride-feature-log,#overlay-log,.edit-cal,.edit-run,.edit-ride,.edit-activity,.edit-endurance{display:none!important}

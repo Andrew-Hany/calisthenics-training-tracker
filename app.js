@@ -253,16 +253,38 @@ function paceSeconds(value){const match=String(value||'').match(/^(\d+):(\d{2})$
 function paceLabel(seconds){return `${Math.floor(Math.round(seconds)/60)}:${String(Math.round(seconds)%60).padStart(2,'0')}`}
 function weekly5kPace(weeks){const first=weekStart(yearAnchor());first.setDate(first.getDate()-77);return weeks.map((week,i)=>{const start=new Date(first);start.setDate(start.getDate()+i*7);const end=new Date(start);end.setDate(end.getDate()+7);const values=state.runs.filter(r=>{const d=new Date(`${r.date}T12:00:00`);return inSelectedYear(r)&&d>=start&&d<end}).map(r=>{const split=paceSeconds(r.bestPaces?.['5km']);return split??(Math.abs(r.distanceKm-5)<=.075?Math.round(r.durationSeconds/r.distanceKm):null)}).filter(Number.isFinite);return {...week,pace:values.length?Math.min(...values):null}})}
 function weeklyLine(weeks,key,color,unit,lowerIsBetter=false){const values=weeks.map((week,i)=>({i,value:week[key]})).filter(p=>Number.isFinite(p.value));if(!values.length)return `<div class="chart-empty"><strong>No ${esc(unit)} logged yet</strong><small>This chart fills in as you save activities.</small></div>`;if(key==='cal'&&!values.some(p=>p.value>0))return `<div class="chart-empty"><strong>No calisthenics workouts yet</strong><small>Each saved workout will add a point to this weekly trend.</small></div>`;const numbers=values.map(p=>p.value),lo=Math.min(...numbers),hi=Math.max(...numbers),span=Math.max(hi-lo,lowerIsBetter?30:1),min=Math.max(0,lo-span*.15),max=hi+span*.15,w=640,h=210,left=42,right=16,top=20,bottom=38;const xy=p=>({x:left+(w-left-right)*p.i/11,y:top+(h-top-bottom)*(lowerIsBetter?(p.value-min)/(max-min):1-(p.value-min)/(max-min))});const coords=values.map(xy);const label=v=>lowerIsBetter?paceLabel(v):String(Math.round(v));const points=coords.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="${color}" tabindex="0" data-chart-tip="Week of ${esc(weeks[values[i].i].label)} · ${label(values[i].value)}${lowerIsBetter?'/km':' workouts'}"/>`).join('');const lines=[];for(let i=1;i<values.length;i++){if(values[i].i===values[i-1].i+1){const a=coords[i-1],b=coords[i];lines.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`)}}return `<div class="weekly-line"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(unit)} by week"><line x1="${left}" y1="${top}" x2="${w-right}" y2="${top}" class="grid-line"/><line x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}" class="grid-line"/><text x="2" y="${top+4}" class="axis-label">${label(lowerIsBetter?min:max)}</text><text x="2" y="${h-bottom+4}" class="axis-label">${label(lowerIsBetter?max:min)}</text>${lines.join('')}${points}${weeks.map((week,i)=>`<text x="${left+(w-left-right)*i/11}" y="${h-7}" text-anchor="middle" class="axis-label">${week.label}</text>`).join('')}</svg></div>`}
+// Main training regions, assisting regions, and stabilizers for the programmed movement.
 const muscleRules = [
-  [/diamond push/i,'Triceps','Chest'], [/pike push|planche/i,'Shoulders','Triceps','Abs'],
-  [/scapular push/i,'Serratus','Shoulders'], [/push-up/i,'Chest','Triceps','Shoulders'],
-  [/expander rows/i,'Lats','Upper back','Biceps'], [/pull-apart|snow angel|shoulder hurdles|prone w/i,'Upper back','Shoulders'],
-  [/wall angel/i,'Serratus','Upper back'], [/back extension/i,'Lower back','Glutes'],
-  [/bicycle|side plank/i,'Obliques','Abs'], [/bird dog/i,'Lower back','Glutes','Abs'],
-  [/leg raises|l-sit|pike compression/i,'Hip flexors','Abs'], [/crunch|hollow body|dead bug|plank/i,'Abs'],
-  [/squat|lunge/i,'Quads','Glutes'], [/glute bridge/i,'Glutes','Hamstrings'],
-  [/walkout/i,'Hamstrings','Glutes'], [/calf/i,'Calves'], [/adductor/i,'Inner thighs'], [/abduction/i,'Glutes']
+  [/planche/i, ['Shoulders'], ['Chest','Serratus'], ['Triceps','Abs']],
+  [/pike push/i, ['Shoulders'], ['Triceps','Serratus'], ['Abs']],
+  [/diamond push/i, ['Triceps','Chest'], ['Shoulders'], ['Abs']],
+  [/scapular push/i, ['Serratus'], [], ['Shoulders','Triceps','Abs']],
+  [/push-up/i, ['Chest'], ['Triceps','Shoulders'], ['Abs','Serratus']],
+  [/expander rows/i, ['Lats','Upper back'], ['Biceps','Shoulders'], ['Abs']],
+  [/pull-apart|snow angel|shoulder hurdles|prone w/i, ['Upper back','Shoulders'], [], []],
+  [/wall angel/i, ['Serratus','Upper back'], ['Shoulders'], []],
+  [/back extension/i, ['Lower back'], ['Upper back'], ['Glutes']],
+  [/bicycle/i, ['Abs','Obliques'], ['Hip flexors'], []],
+  [/side plank/i, ['Obliques'], ['Glutes'], ['Shoulders','Abs']],
+  [/bird dog/i, ['Glutes','Lower back'], ['Shoulders'], ['Abs','Obliques']],
+  [/lying leg raises/i, ['Hip flexors'], [], ['Abs','Obliques']],
+  [/l-sit/i, ['Hip flexors','Abs'], ['Quads'], ['Triceps','Shoulders']],
+  [/pike compression/i, ['Hip flexors'], ['Abs'], ['Quads']],
+  [/reverse crunch/i, ['Abs'], ['Obliques'], []],
+  [/hollow body/i, ['Abs'], ['Hip flexors'], ['Obliques','Quads']],
+  [/dead bug/i, ['Abs','Obliques'], ['Hip flexors'], []],
+  [/rkc plank/i, ['Abs','Obliques'], [], ['Shoulders','Serratus','Glutes','Quads']],
+  [/squat|lunge/i, ['Quads','Glutes'], ['Inner thighs'], ['Abs']],
+  [/glute bridge/i, ['Glutes'], ['Hamstrings'], ['Abs','Obliques']],
+  [/walkout/i, ['Hamstrings'], ['Glutes'], ['Abs']],
+  [/calf/i, ['Calves'], [], []],
+  [/adductor/i, ['Inner thighs'], [], []],
+  [/hip abduction/i, ['Glutes'], [], []]
 ];
+function muscleRoles(name){
+  const rule=muscleRules.find(([pattern])=>pattern.test(name));
+  if(rule)return {main:rule[1],helpers:rule[2],stabilizers:rule[3]};
+}
 // Each path describes the left half of a paired muscle region in the same body coordinates.
 const muscleShapes = {
   Shoulders:'M35 44 Q24 44 24 61 Q31 61 39 48Z',
@@ -289,18 +311,18 @@ function bodyMuscleFigure(front,color,attributes){
     return `<figure><svg viewBox="3 5 94 192" aria-label="${front?'Front':'Back'} muscle map"><g fill="#e1e6e3">${pair(half)}<ellipse cx="50" cy="24" rx="10" ry="14"/></g>${regions.map(name=>`<g ${attributes(name)} fill="${color(name)}" stroke="white" stroke-width=".65">${pair(muscleShapes[name])}</g>`).join('')}</svg><figcaption>${front?'Front':'Back'}</figcaption></figure>`;
   }
 function exerciseAnatomy(ex,tag){
-  const mapping=muscleRules.find(([pattern])=>pattern.test(ex.name));
+  const mapping=muscleRoles(ex.name);
   const title=esc(ex.name);
   if(!mapping)return {heading:`<${tag}>${title}</${tag}>`, panel:''};
   const id=`anatomy-${tag}-${esc(ex.id)}`;
-  const [,main,...helpers]=mapping;
-  const color=name=>name===main?'#12686a':helpers.includes(name)?'#e5a464':'#e1e6e3';
+  const {main,helpers,stabilizers}=mapping;
+  const color=name=>main.includes(name)?'#12686a':helpers.includes(name)?'#e5a464':stabilizers.includes(name)?'#7989b3':'#e1e6e3';
   const figure=front=>bodyMuscleFigure(front,color,()=> '');
   const heading=`<${tag}><button type="button" class="anatomy-toggle" aria-controls="${id}" aria-expanded="false">
     ${title}<span>Muscle map</span></button></${tag}>`;
   const panel=`<div id="${id}" class="exercise-anatomy-body" hidden>
     <div class="muscle-figures">${figure(true)}${figure(false)}</div>
-    <div class="anatomy-legend"><p><b>Main</b> ${main}</p>${helpers.length?`<p><b>Assisting</b> ${helpers.join(', ')}</p>`:''}</div></div>`;
+    <div class="anatomy-legend"><p><b>Main</b> ${main.join(', ')}${/planche/i.test(ex.name)?' (front delts)':''}</p>${helpers.length?`<p><b>Assisting</b> ${helpers.join(', ')}</p>`:''}${stabilizers.length?`<p class="stabilizer"><b>Stabilizing</b> ${stabilizers.join(', ')}</p>`:''}</div></div>`;
   return {heading,panel};
 }
 document.addEventListener('click',event=>{
@@ -349,10 +371,10 @@ function renderMuscleMap(){
     for(const exercise of activityExercises(activity)){
       const sets=(activity.sets[exercise.id]||[]).filter(v=>typeof v==='number'?v>0:v?.left>0||v?.right>0).length;
       if(!sets)continue;
-      const rule=muscleRules.find(([pattern])=>pattern.test(exercise.name));
+      const rule=muscleRoles(exercise.name);
       if(!rule)continue;
-      rule.slice(1).forEach((name,index)=>{
-        const muscle=muscles[name], credit=sets*(index===0?1:0.5);
+      [...rule.main,...rule.helpers,...rule.stabilizers].forEach(name=>{
+        const muscle=muscles[name], credit=sets*(rule.main.includes(name)?1:0.5);
         muscle.score+=credit;
         muscle.days.add(activity.date);
         muscle.loggedWeeks.add(week);
