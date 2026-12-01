@@ -78,5 +78,37 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
+.training-chart-panel{grid-column:1/-1;padding:28px 30px 26px}
+.training-chart-head,.training-chart-subhead{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.training-chart-head h2{font:normal clamp(27px,3vw,36px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:8px 0 0}
+.training-metric-controls{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#f3f6f3}
+.training-metric-button{display:flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:9px 13px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;white-space:nowrap;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.training-metric-button:hover{color:var(--ink);background:#fff}
+.training-metric-button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#dbe4de;box-shadow:0 4px 12px rgba(20,37,53,.08)}
+.training-metric-icon{font-size:20px;line-height:1}
+.training-chart-subhead{border-top:1px solid var(--line);margin:22px 0 28px;padding-top:20px}
+.training-chart-subhead>div:first-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.training-chart-subhead strong{font:normal 35px/1 Georgia,serif;letter-spacing:-.04em;color:var(--ink)}
+.training-chart-subhead span{font-size:12px;color:var(--muted)}
+.training-period-controls{display:flex;padding:4px;background:#f2f5f2;border:1px solid var(--line);border-radius:10px}
+.training-period-controls button{border:0;border-radius:7px;background:transparent;color:var(--muted);padding:7px 16px;font-size:12px;font-weight:800}
+.training-period-controls button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.training-metric-button:focus-visible,.training-period-controls button:focus-visible,.training-bar-item:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.training-plot{display:grid;grid-template-columns:42px minmax(0,1fr);gap:13px;min-width:0}
+.training-y-axis{height:220px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;color:var(--muted);font-size:11px;line-height:1}
+.training-bar-area{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;height:250px;min-width:0}
+.training-gridline{position:absolute;left:0;right:0;border-top:1px dashed #dce5e1;pointer-events:none}
+.training-gridline.top{top:0}.training-gridline.middle{top:110px}.training-gridline.bottom{top:220px;border-top-style:solid}
+.training-average-line{position:absolute;left:0;right:0;z-index:2;border-top:2px dashed #1d5f60;pointer-events:none}
+.training-average-line span{position:absolute;right:0;bottom:5px;border:1px solid #b7d5cb;border-radius:6px;padding:4px 7px;background:#edf6f1;color:#176e70;font-size:10px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.training-bar-item{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:center;cursor:crosshair}
+.training-bar-track{height:220px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.training-bar{width:100%;max-width:52px;border-radius:6px 6px 0 0;transition:height .25s ease,filter .15s ease}
+.training-bar-item:hover .training-bar,.training-bar-item:focus-visible .training-bar{filter:brightness(.88)}
+.training-bar-label{padding-top:10px;color:var(--muted);font-size:11px;white-space:nowrap}
+@media(max-width:760px){.training-chart-panel{padding:21px 17px}.training-chart-head{align-items:flex-start;flex-direction:column;gap:17px}.training-metric-controls{width:100%;justify-content:space-between}.training-metric-button{flex:1;justify-content:center;padding:9px 6px;font-size:11px}.training-chart-subhead{margin:18px 0 22px}.training-chart-subhead strong{font-size:29px}.training-plot{grid-template-columns:25px minmax(0,1fr);gap:8px}.training-bar-area{gap:3px}.training-bar-label{font-size:9px}.training-bar-label.phone-hide{visibility:hidden}.training-average-line span{font-size:9px;padding:3px 5px}}
+@media(max-width:410px){.training-metric-button{gap:4px;font-size:10px}.training-metric-icon{font-size:17px}.training-period-controls button{padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){.training-metric-button,.training-bar{transition:none}}
+
 /* Static phone view: the source app remains unchanged. */
 #home-run-log,#home-cal-open,#cal-log,#run-log,#ride-log,#ride-feature-log,#overlay-log,.edit-cal,.edit-run,.edit-ride,.edit-activity,.edit-endurance{display:none!important}
