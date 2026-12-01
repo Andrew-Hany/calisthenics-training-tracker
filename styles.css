@@ -147,6 +147,7 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .anatomy-sheet h2{margin:0;font:normal 23px/1.15 Georgia,serif}
 .anatomy-sheet header button{border:1px solid var(--line);border-radius:50%;width:44px;height:44px;flex:none;background:white;color:var(--ink);font-size:24px}
 .anatomy-sheet .exercise-anatomy-body{margin:0}
+.progress-filters{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}.progress-filters button[aria-pressed=true]{background:var(--navy);color:white}
 
 /* Static phone view: the source app remains unchanged. */
 #home-run-log,#home-cal-open,#cal-log,#run-log,#ride-log,#ride-feature-log,#overlay-log,.edit-cal,.edit-run,.edit-ride,.edit-activity,.edit-endurance{display:none!important}
