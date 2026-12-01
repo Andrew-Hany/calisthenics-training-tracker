@@ -134,7 +134,12 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .exercise-anatomy>summary span::after{content:' ▾'}
 .exercise-anatomy[open]>summary span::after{content:' ▴'}
 .exercise-anatomy-body{padding:10px;margin:8px 0;background:#f6f8f6;border-radius:12px}
-.exercise-anatomy-body figure{max-width:80px;font-size:.75rem}
+.exercise-anatomy-body .muscle-figures{gap:clamp(8px,2vw,24px)}
+.exercise-anatomy-body .muscle-figures figure{width:44%;max-width:180px;font-size:.9rem}
+@media(max-width:760px){
+  .overlay-exercise:has(.exercise-anatomy[open])>div:has(>.exercise-anatomy),
+  .exercise:has(.exercise-anatomy[open])>.exercise-info{grid-column:1/-1}
+}
 .exercise-anatomy-body p b:before{content:'';display:inline-block;width:.7em;height:.7em;background:#12686a;border-radius:50%;margin-right:5px}
 .exercise-anatomy-body p+p b:before{background:#e5a464}
 
