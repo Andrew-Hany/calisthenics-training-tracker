@@ -245,7 +245,7 @@ function updateTrainingChart(){
 }
 function chartPanel(title,subtitle,content,extraClass=""){return `<section class="panel story-panel ${extraClass}"><div class="panel-head"><h2>${title}</h2><span class="panel-sub">${subtitle}</span></div>${content}</section>`}
 function runningBests(runs=state.runs.filter(inSelectedYear)){
-  const distances=[['5 km',5,'5km'],['10 km',10],['Half marathon',21.0975],['Marathon',42.195]];
+  const distances=[['1 km',1,'1km'],['5 km',5,'5km'],['10 km',10],['Half marathon',21.0975],['Marathon',42.195]];
   const paceSeconds=value=>{const m=String(value||'').match(/^(\d+):(\d{2})$/);return m?Number(m[1])*60+Number(m[2]):null};
   return distances.map(([name,km,key])=>{const efforts=[];for(const r of runs){const exact10=km===10&&Number.isFinite(r.best10kSeconds);if(exact10)efforts.push({seconds:r.best10kSeconds,pace:paceLabel(Math.round(r.best10kSeconds/10)),date:r.date,source:'best effort'});else if(Number.isFinite(r.distanceKm)&&Number.isFinite(r.durationSeconds)&&Math.abs(r.distanceKm-km)<=Math.max(.015,km*.015))efforts.push({seconds:r.durationSeconds,pace:r.avgPace||paceText(r).split(' ')[0],date:r.date,source:r.id?.startsWith('strava-run-')?'moving time':'run time'});const split=key?paceSeconds(r.bestPaces?.[key]):null;if(split!==null)efforts.push({seconds:key==='5km'&&Number.isFinite(r.best5kSeconds)?r.best5kSeconds:Math.round(split*km),pace:r.bestPaces[key],date:r.date,source:'best effort'})}const best=efforts.sort((a,b)=>a.seconds-b.seconds)[0];return `<div class="best-row"><span>${name}</span><strong>${best?`${durationText(best.seconds)}<small>${esc(best.source)} · ${esc(best.pace)}/km · ${esc(best.date)}</small>`:'—'}</strong></div>`}).join('');
 }
