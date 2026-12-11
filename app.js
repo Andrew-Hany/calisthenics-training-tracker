@@ -152,7 +152,7 @@ function nav(next){view=next;document.querySelectorAll('[data-view]').forEach(el
   el.classList.toggle('active',selected);
   if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
 });$('#crumb').textContent=(next==='workout'?`WORKOUT / DAY ${workoutDay}`:`${next.toUpperCase()} / ${selectedYear}`);render();window.scrollTo({top:0,behavior:'smooth'})}
-function openWorkout(day,date=todayISO(),groupId=null){openProgramDay(day)}
+function openWorkout(day,date=todayISO(),groupId=null){workoutDay=day;workoutDate=date;workoutOriginDate=activityFor(date,day)?date:null;workoutOpenGroup=groupId;workoutPistolLevel=chosenPistolLevel();workoutPistolDrafts={};nav('workout')}
 
 const weekDate=day=>{const d=weekStart(todayISO());d.setDate(d.getDate()+day-1);return localISO(d)};
 function renderWeekDots(){document.querySelectorAll('#week-dots button').forEach(button=>{const day=Number(button.dataset.day),date=weekDate(day),completed=groupsForDay(date,day).length,total=state.program[day-1]?.sections?.length||1,today=date===todayISO();button.classList.toggle('done',completed===total);button.classList.toggle('today',today);button.title=`${pretty(date)} · ${completed} of ${total} groups logged`;button.setAttribute('aria-label',`${pretty(date)} ${completed} of ${total} groups logged`)})}
