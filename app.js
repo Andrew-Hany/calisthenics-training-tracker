@@ -528,7 +528,7 @@ function updateWorkoutGroupProgress(){
 function renderWorkout(){
   const existing=workoutOriginDate?activityFor(workoutOriginDate,workoutDay):null,day=existing?editableDayForActivity(existing):state.program[workoutDay-1];
   const sections=daySections(day).map((section,index)=>{const cards=section.exercises.map(base=>{const ex=exerciseAtLevel(base,workoutPistolLevel);return workoutExerciseHTML(ex,existing?.sets?.[ex.id]||[],existing?.springs?.[ex.id]||[])}).join('');return exerciseGroupHTML(day,section,index,`<div class="workout-grid">${cards}</div>`,'log')}).join('');
-  main.innerHTML=`<button class="text-button" id="back-home">← Home</button><div class="workout-top"><div><div class="eyebrow">DAY ${day.day} / ${esc(day.goal)}</div><h1>${esc(day.focus)}</h1><p>Open a group to log its sets. For left and right moves, record both sides.</p></div><label class="date-field">WORKOUT DATE<input id="workout-date" type="date" min="2026-01-01" max="2028-12-31" value="${esc(workoutDate)}"></label></div><form id="workout-form"><div class="group-stack">${sections}</div><div class="workout-footer"><label class="field">Form<select id="form-rating"><option value="">Choose after training</option><option value="Good" ${existing?.form==='Good'?'selected':''}>Good</option><option value="Needs work" ${existing?.form==='Needs work'?'selected':''}>Needs work</option></select></label><label class="field">Discomfort<select id="discomfort"><option value="">Choose after training</option><option value="None" ${existing?.discomfort==='None'?'selected':''}>None</option><option value="Mild" ${existing?.discomfort==='Mild'?'selected':''}>Mild</option><option value="Stop" ${existing?.discomfort==='Stop'?'selected':''}>Stop</option></select></label><label class="field" style="grid-column:1/-1">Notes <textarea id="notes" placeholder="Anything you want to remember about this workout">${esc(existing?.notes||'')}</textarea></label></div><div class="save-row"><div class="save-help">Each group with completed sets appears as its own activity. Changing the date moves the logged groups; a saved workout on the new date will not be overwritten.</div><button class="button dark" type="submit" id="save-button">Save workout to Excel ↗</button></div></form>`;
+  main.innerHTML=`<button class="text-button" id="back-home">← Home</button><div class="workout-top"><div><div class="eyebrow">DAY ${day.day} / ${esc(day.goal)}</div><h1>${esc(day.focus)}</h1><p>Open a group to log its sets. For left and right moves, record both sides.</p></div><label class="date-field">WORKOUT DATE<input id="workout-date" type="date" min="2026-01-01" max="2028-12-31" value="${esc(workoutDate)}"></label></div><form id="workout-form"><div class="group-stack">${sections}</div><div class="workout-footer"><label class="field">Form<select id="form-rating"><option value="">Choose after training</option><option value="Good" ${existing?.form==='Good'?'selected':''}>Good</option><option value="Needs work" ${existing?.form==='Needs work'?'selected':''}>Needs work</option></select></label><label class="field">Discomfort<select id="discomfort"><option value="">Choose after training</option><option value="None" ${existing?.discomfort==='None'?'selected':''}>None</option><option value="Mild" ${existing?.discomfort==='Mild'?'selected':''}>Mild</option><option value="Stop" ${existing?.discomfort==='Stop'?'selected':''}>Stop</option></select></label><label class="field" style="grid-column:1/-1">Notes <textarea id="notes" placeholder="Anything you want to remember about this workout">${esc(existing?.notes||'')}</textarea></label></div><div class="save-row"><div class="save-help">Send this log to Muse on WhatsApp and it will be added to your tracker data on GitHub.</div><button class="button dark" type="submit" id="save-button">Send log to Muse ↗</button></div></form>`;
   if(workoutOpenGroup)main.querySelectorAll('.log-group').forEach(group=>{group.open=group.dataset.group===workoutOpenGroup});
   if(day.trainingInstructions)$('#workout-form').insertAdjacentHTML('afterbegin',programGuidance(day));
   $('#back-home').addEventListener('click',()=>nav('home'));
@@ -554,7 +554,7 @@ function switchWorkoutPistolLevel(next){
   updateWorkoutGroupProgress();
 }
 
-function saveWorkout(event){event.preventDefault()}
+
 
 function runningTargets(){
   const now=weekStart(todayISO()),previous=new Date(now);previous.setDate(previous.getDate()-7);
@@ -601,14 +601,92 @@ function renderEndurance(kind){
   const recent=[...entries].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
   main.innerHTML=`${`<button class="text-button" id="back-endurance">← ${title} overview</button>`}<div class="page-head"><div><div class="eyebrow">ENDURANCE LOG</div><h1>${old?`Edit ${noun}`:`Log a ${noun}`}</h1><p>One simple entry for each ${noun}. Saved to its own Excel sheet.</p></div></div>
     <section class="metrics endurance-metrics"><div class="metric"><span class="metric-label">Total ${noun}s</span><strong>${entries.length}</strong><small>Saved activities</small></div><div class="metric"><span class="metric-label">Distance</span><strong>${totalKm.toFixed(1)}<small> km</small></strong><small>All time</small></div><div class="metric"><span class="metric-label">Best ${running?'pace':'average speed'}</span><strong class="metric-text">${bestText}</strong><small>${running?'Lower is faster':'Higher is faster'}</small></div></section>
-    <section class="panel"><div class="panel-head"><h2>${old?`Edit ${noun}`:`Log a ${noun}`}</h2><span class="panel-sub">${running?'Distance · time · pace':'Distance · time · speed'}</span></div><form id="endurance-form"><div class="endurance-fields"><label class="field">Date<input id="end-date" type="date" min="2026-01-01" max="2028-12-31" required value="${esc(old?.date||todayISO())}"></label><label class="field">Distance (km)<input id="end-distance" type="number" min="${running?0.01:0}" max="2000" step="0.01" inputmode="decimal" required value="${old?.distanceKm??''}" placeholder="e.g. 5.00"></label><div class="field"><span>Duration</span><div class="duration-fields"><label><input id="end-hours" type="number" min="0" max="167" step="1" inputmode="numeric" value="${hours}" aria-label="Hours"><small>hours</small></label><label><input id="end-minutes" type="number" min="0" max="59" step="1" inputmode="numeric" value="${minutes}" aria-label="Minutes"><small>minutes</small></label><label><input id="end-seconds" type="number" min="0" max="59" step="1" inputmode="numeric" value="${secs}" aria-label="Seconds"><small>seconds</small></label></div></div>${running?'':`<label class="field">Elevation gain (m) <span class="optional">optional</span><input id="end-elevation" type="number" min="0" max="20000" step="1" inputmode="numeric" value="${old?.elevationM??''}" placeholder="e.g. 320"></label><label class="field">Max speed (km/h) <span class="optional">optional</span><input id="end-max-speed" type="number" min="0.1" max="250" step="0.1" value="${old?.maxSpeedKmh??''}"></label>`}<label class="field">Route <span class="optional">optional</span><input id="end-route" type="text" maxlength="200" value="${esc(old?.route||'')}" placeholder="Where did you go?"></label><label class="field">Effort<select id="end-effort"><option value="">Choose effort</option>${['Easy','Moderate','Hard','Race'].map(x=>`<option value="${x}" ${old?.effort===x?'selected':''}>${x}</option>`).join('')}</select></label>${running?`<label class="field">Run type<select id="end-run-type"><option value="">Choose type</option>${["Easy long","Intervals","Steady"].map(x=>`<option value="${x}" ${old?.runType===x?"selected":""}>${x}</option>`).join("")}</select></label><label class="field">Interval rep pace (min:sec/km) <span class="optional">optional</span><input id="end-interval-pace" type="text" inputmode="numeric" pattern="[0-9]{1,2}:[0-5][0-9]" value="${esc(old?.intervalPace||"")}" placeholder="e.g. 5:20"></label>`:""}<label class="field wide">Notes <span class="optional">optional</span><textarea id="end-notes" maxlength="1000" placeholder="Anything you want to remember">${esc(old?.notes||'')}</textarea></label>${fitnessFields(old)}</div><div class="save-row"><span class="save-help">Pace or average speed is calculated for you. The entry goes into the ${title} Log worksheet.</span><button class="button dark" type="submit" id="end-save">${old?'Update':'Save'} ${noun} to Excel ↗</button></div></form></section>
+    <section class="panel"><div class="panel-head"><h2>${old?`Edit ${noun}`:`Log a ${noun}`}</h2><span class="panel-sub">${running?'Distance · time · pace':'Distance · time · speed'}</span></div><form id="endurance-form"><div class="endurance-fields"><label class="field">Date<input id="end-date" type="date" min="2026-01-01" max="2028-12-31" required value="${esc(old?.date||todayISO())}"></label><label class="field">Distance (km)<input id="end-distance" type="number" min="${running?0.01:0}" max="2000" step="0.01" inputmode="decimal" required value="${old?.distanceKm??''}" placeholder="e.g. 5.00"></label><div class="field"><span>Duration</span><div class="duration-fields"><label><input id="end-hours" type="number" min="0" max="167" step="1" inputmode="numeric" value="${hours}" aria-label="Hours"><small>hours</small></label><label><input id="end-minutes" type="number" min="0" max="59" step="1" inputmode="numeric" value="${minutes}" aria-label="Minutes"><small>minutes</small></label><label><input id="end-seconds" type="number" min="0" max="59" step="1" inputmode="numeric" value="${secs}" aria-label="Seconds"><small>seconds</small></label></div></div>${running?'':`<label class="field">Elevation gain (m) <span class="optional">optional</span><input id="end-elevation" type="number" min="0" max="20000" step="1" inputmode="numeric" value="${old?.elevationM??''}" placeholder="e.g. 320"></label><label class="field">Max speed (km/h) <span class="optional">optional</span><input id="end-max-speed" type="number" min="0.1" max="250" step="0.1" value="${old?.maxSpeedKmh??''}"></label>`}<label class="field">Route <span class="optional">optional</span><input id="end-route" type="text" maxlength="200" value="${esc(old?.route||'')}" placeholder="Where did you go?"></label><label class="field">Effort<select id="end-effort"><option value="">Choose effort</option>${['Easy','Moderate','Hard','Race'].map(x=>`<option value="${x}" ${old?.effort===x?'selected':''}>${x}</option>`).join('')}</select></label>${running?`<label class="field">Run type<select id="end-run-type"><option value="">Choose type</option>${["Easy long","Intervals","Steady"].map(x=>`<option value="${x}" ${old?.runType===x?"selected":""}>${x}</option>`).join("")}</select></label><label class="field">Interval rep pace (min:sec/km) <span class="optional">optional</span><input id="end-interval-pace" type="text" inputmode="numeric" pattern="[0-9]{1,2}:[0-5][0-9]" value="${esc(old?.intervalPace||"")}" placeholder="e.g. 5:20"></label>`:""}<label class="field wide">Notes <span class="optional">optional</span><textarea id="end-notes" maxlength="1000" placeholder="Anything you want to remember">${esc(old?.notes||'')}</textarea></label>${fitnessFields(old)}</div><div class="save-row"><span class="save-help">Send this log to Muse on WhatsApp and it will be added to your tracker data on GitHub.</span><button class="button dark" type="submit" id="end-save">Send ${noun} log to Muse ↗</button></div></form></section>
     ${running?`<section class="panel running-bests-panel"><div class="panel-head"><h2>Best distance splits</h2><span class="panel-sub">From the paces you supplied · time and pace shown</span></div><div class="best-list">${runningBests()}</div></section>`:""}
     <section><h2 class="section-title">Recent ${noun}s</h2>${recent.length?`<div class="activity-list">${recent.map(x=>`<article class="activity"><div><div class="eyebrow">${esc(pretty(x.date))}</div><div class="activity-title">${x.distanceKm} km · ${durationText(x.durationSeconds)}</div><div class="activity-meta">${running?paceText(x):`${(x.distanceKm/(x.durationSeconds/3600)).toFixed(1)} km/h`}${x.route?` · ${esc(x.route)}`:''}</div></div><button class="button secondary small edit-endurance" data-id="${esc(x.id)}">Edit ↗</button></article>`).join('')}</div>`:`<div class="panel empty">No ${noun}s logged yet. Enter your first one above.</div>`}</section>`;
   $('#endurance-form').addEventListener('submit',event=>saveEndurance(event,kind));
   $('#back-endurance')?.addEventListener('click',()=>{runningFormOpen=false;cyclingFormOpen=false;enduranceEdit=null;nav(kind)});
   main.querySelectorAll('.edit-endurance').forEach(button=>button.addEventListener('click',()=>openEndurance(kind,button.dataset.id)));
 }
-function saveEndurance(event){event.preventDefault()}
+async function sendLogToMuse(payload){
+  const text='Muse log — please add this to my Training Tracker:\n```json\n'+JSON.stringify(payload,null,2)+'\n```';
+  try{localStorage.setItem('pendingTrainingLog',text)}catch(e){}
+  if(navigator.share){
+    try{await navigator.share({title:'Training log for Muse',text});return}catch(e){if(e&&e.name==='AbortError')return}
+  }
+  try{
+    await navigator.clipboard.writeText(text);
+    alert('Log copied. Paste it to Muse on WhatsApp and it will be added to your tracker.');
+    return;
+  }catch(e){}
+  const blob=new Blob([text],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='training-log.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  alert('Log downloaded. Send the file to Muse on WhatsApp and it will be added to your tracker.');
+}
+function saveWorkout(event){
+  event.preventDefault();
+  const sets={},springs={},names={};
+  main.querySelectorAll('input[data-ex]').forEach(input=>{
+    if(input.value==='')return;
+    const ex=input.dataset.ex,set=Number(input.dataset.set),value=Number(input.value);
+    names[ex]=input.getAttribute('aria-label').replace(/ set \d+.*$/,'');
+    if(!sets[ex])sets[ex]=[];
+    if(input.dataset.side){
+      if(!sets[ex][set]||typeof sets[ex][set]!=='object')sets[ex][set]={};
+      sets[ex][set][input.dataset.side]=value;
+    }else sets[ex][set]=value;
+  });
+  main.querySelectorAll('input[data-spring-ex]').forEach(input=>{
+    if(input.value==='')return;
+    const ex=input.dataset.springEx;
+    if(!springs[ex])springs[ex]=[];
+    springs[ex][Number(input.dataset.springSet)]=Number(input.value);
+  });
+  if(!Object.keys(sets).length){alert('Log at least one set first.');return}
+  sendLogToMuse({
+    type:'calisthenics',
+    date:$('#workout-date')?.value||workoutDate,
+    day:workoutDay,
+    originDate:workoutOriginDate||null,
+    form:$('#form-rating')?.value||'',
+    discomfort:$('#discomfort')?.value||'',
+    notes:$('#notes')?.value||'',
+    exerciseNames:names,
+    sets,springs
+  });
+}
+function saveEndurance(event,kind){
+  event.preventDefault();
+  const val=id=>{const el=document.getElementById(id);return el?el.value:''};
+  const num=id=>{const v=val(id);return v===''?null:Number(v)};
+  const durationSeconds=(num('end-hours')||0)*3600+(num('end-minutes')||0)*60+(num('end-seconds')||0);
+  const payload={
+    type:kind==='running'?'run':'ride',
+    editId:enduranceEdit||null,
+    date:val('end-date'),
+    distanceKm:num('end-distance'),
+    durationSeconds,
+    avgHr:num('end-avg-hr'),
+    restingHr:num('end-resting-hr'),
+    vo2max:num('end-vo2'),
+    route:val('end-route'),
+    effort:val('end-effort'),
+    notes:val('end-notes')
+  };
+  if(kind==='running'){
+    payload.runType=val('end-run-type');
+    payload.intervalPace=val('end-interval-pace');
+  }else{
+    payload.maxSpeedKmh=num('end-max-speed');
+    payload.elevationM=num('end-elevation');
+  }
+  if(!payload.date||!payload.distanceKm||!payload.durationSeconds){alert('Add the date, distance and duration first.');return}
+  sendLogToMuse(payload);
+}
 function renderActivities(){const sorted=allEntries().filter(inSelectedYear).sort((a,b)=>b.date.localeCompare(a.date)||a.type.localeCompare(b.type));
   const card=a=>{if(a.type==='calisthenics'){const highlights=activityExercises(a).map(ex=>({ex,score:bestOf(a,ex)})).filter(x=>x.score>0).slice(0,4);return `<article class="activity"><div><div class="eyebrow">${esc(pretty(a.date))} · CALISTHENICS / DAY ${a.day}</div><div class="activity-title">${esc(a.groupTitle)}</div><div class="activity-meta">${setCount(a)} set values · Form: ${esc(a.form||'not rated')}</div><div class="activity-detail">${highlights.map(x=>`<span>${esc(x.ex.name)} ${x.score} ${esc(x.ex.unit)} · ${esc(rankFor(a,x.ex))}</span>`).join('')}</div></div><div class="activity-right"><button class="button secondary small edit-activity" data-day="${a.day}" data-date="${a.date}" data-group="${esc(a.groupId)}">View ↗</button></div></article>`}
     const running=a.type==='running';return `<article class="activity"><div><div class="eyebrow">${esc(pretty(a.date))} · ${running?'RUNNING':'CYCLING'}</div><div class="activity-title">${a.distanceKm} km · ${durationText(a.durationSeconds)}</div><div class="activity-meta">${running?paceText(a):`${(a.distanceKm/(a.durationSeconds/3600)).toFixed(1)} km/h`}${a.route?` · ${esc(a.route)}`:''}${!running&&a.elevationM!==null?` · ${a.elevationM} m climbed`:''}</div></div><div class="activity-right"><button class="button secondary small edit-endurance" data-kind="${a.type}" data-id="${esc(a.id)}">View ↗</button></div></article>`};
