@@ -4215,6 +4215,12 @@
    "date": "2026-12-10",
    "value": 44.6,
    "source": "Apple Health via Muse"
+  },
+  {
+   "timestamp": "2026-12-13 23:00:00 +0200",
+   "date": "2026-12-13",
+   "value": 44.68,
+   "source": "Apple Health via Muse"
   }
  ],
  "workbook": "data/calisthenics_training.xlsx"
