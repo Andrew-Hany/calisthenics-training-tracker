@@ -2499,6 +2499,31 @@
    "intervalPace": "",
    "best5kSeconds": 1947,
    "best10kSeconds": null
+  },
+  {
+   "id": "strava-run-2026-12-14-2055",
+   "date": "2026-12-14",
+   "distanceKm": 4.63,
+   "durationSeconds": 1881,
+   "avgPace": "6:46",
+   "avgHr": 165,
+   "restingHr": null,
+   "vo2max": null,
+   "route": "Helsinki, Uusimaa",
+   "effort": "Moderate",
+   "notes": "Night Run · 20:55–21:27 · Apple Watch · elevation gain 9 m · 344 active kcal · 391 total kcal · avg power 181 W · avg cadence 167 spm · -9°C, 84% humidity · effort 6/10 Moderate. Best efforts: 400 m 2:32; 1/2 mile 5:13; 1 km 6:28; 1 mile 10:44; 2 miles 21:41.",
+   "bestPaces": {
+    "400m": "6:20",
+    "halfMile": "6:29",
+    "1km": "6:28",
+    "mile": "6:40",
+    "twoMiles": "6:44",
+    "5km": ""
+   },
+   "runType": "",
+   "intervalPace": "",
+   "best5kSeconds": null,
+   "best10kSeconds": null
   }
  ],
  "rides": [
