@@ -364,7 +364,7 @@ function renderMuscleMap(){
     return localISO(date);
   });
   const muscles=Object.fromEntries(Object.keys(muscleShapes).map(name=>[name,{
-    score:0, days:new Set(), loggedWeeks:new Set(), comparisons:new Map()
+    score:0, days:new Set(), loggedWeeks:new Set(), comparisons:new Map(), weeklySets:new Map()
   }]));
   for(const activity of logs){
     const week=localISO(weekStart(activity.date));
@@ -378,6 +378,7 @@ function renderMuscleMap(){
         muscle.score+=credit;
         muscle.days.add(activity.date);
         muscle.loggedWeeks.add(week);
+        muscle.weeklySets.set(week,(muscle.weeklySets.get(week)||0)+sets);
         const unit=exercise.unit.startsWith('sec')?'seconds':'reps';
         (activity.sets[exercise.id]||[]).forEach((set,setIndex)=>{
           const springs=activity.springs?.[exercise.id]?.[setIndex];
@@ -407,34 +408,14 @@ function renderMuscleMap(){
     panel.querySelectorAll('[data-muscle]').forEach(g=>g.setAttribute('aria-pressed',String(g.dataset.muscle===name)));
     const muscle=muscles[name];
     const short=date=>new Date(date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    const history=weeks.map(week=>{
-      const previous=new Date(week+'T12:00:00');
-      previous.setDate(previous.getDate()-7);
-      const prior=localISO(previous);
-      let matched=0, improved=0, lower=0;
-      for(const best of muscle.comparisons.values()){
-        if(!best.has(week)||!best.has(prior))continue;
-        matched++;
-        if(best.get(week)>best.get(prior))improved++;
-        if(best.get(week)<best.get(prior))lower++;
-      }
-      return {week,matched,improved,lower,trained:muscle.loggedWeeks.has(week)};
-    });
-    const latest=history.at(-1);
-    const summary=latest.matched
-      ? `${latest.improved} of ${latest.matched} matched best sets improved`
-      : latest.trained?'No matching sets last week':'No sets logged this week';
-    const bars=history.map(({week,matched,improved,lower,trained})=>{
-      const percent=matched?Math.round(100*improved/matched):0;
-      const label=matched?percent+'%':trained?'•':'–';
-      const description=matched?`${improved} improved, ${matched-improved-lower} unchanged, ${lower} lower`:trained?'Logged, no comparison':'No sets logged';
-      return `<div tabindex="0" aria-label="${short(week)}: ${description}" title="${description}"><b>${label}</b><i style="height:${percent*.55}px"></i><small>${short(week)}</small></div>`;
+    const counts=weeks.map(week=>muscle.weeklySets.get(week)||0);
+    const max=Math.max(...counts,1);
+    const bars=weeks.map((week,i)=>{
+      const count=counts[i];
+      return `<div tabindex="0" aria-label="${short(week)}: ${count} sets" title="${count} sets"><b>${count||'–'}</b><i style="height:${count?Math.max(6,Math.round(55*count/max)):0}px"></i><small>${short(week)}</small></div>`;
     }).join('');
-    panel.querySelector('.muscle-info').innerHTML=`<p class="small-muted">Week of ${short(latest.week)}${anchor===todayISO()?' so far':''}</p>
-      <strong>${summary}</strong><p>Share of best sets improving vs. the previous week</p>
-      <div class="muscle-weeks" aria-label="Eight weeks of best-set progress">${bars}</div>
-      <small>• Logged without a match &nbsp; – No sets</small>
-      <details><summary>How progress is measured</summary><p>A higher best set means more reps or a longer hold for the same exercise, variation and side. Expander sets must have the same recorded spring count. Each matching comparison counts once.</p><p>${muscle.days.size} training days in ${selectedYear}</p></details>`;
+    panel.querySelector('.muscle-info').innerHTML=`<p class="small-muted">Sets per week</p>
+      <div class="muscle-weeks" aria-label="Eight weeks of sets for ${name}">${bars}</div>`;
   }
   select.onchange=()=>choose(select.value);
   panel.onclick=e=>{const target=e.target.closest('[data-muscle]');if(target)choose(target.dataset.muscle)};
