@@ -349,7 +349,7 @@
      "target": "8/side",
      "unit": "reps/side",
      "cue": "Lie on your side with knees bent and stacked. Reach the top arm across, then rotate your upper back open, following the hand with your eyes. Keep knees together; move from the upper back, not the lower back.",
-     "image": "bird-dog.png",
+     "image": "thoracic-open-book.svg",
      "unilateral": true
     },
     {
@@ -359,7 +359,7 @@
      "target": "8–10",
      "unit": "reps",
      "cue": "Sit with the chair back at mid-upper-back level, hands lightly behind your head. Gently extend over the chair, breathing out, then return. Keep ribs down and do not force the neck back.",
-     "image": "wall-angels.png",
+     "image": "thoracic-extension-chair.svg",
      "unilateral": false
     },
     {
@@ -1369,7 +1369,7 @@
      "target": "8/side",
      "unit": "reps/side",
      "cue": "Lie on your side with knees bent and stacked. Reach the top arm across, then rotate your upper back open, following the hand with your eyes. Keep knees together; move from the upper back, not the lower back.",
-     "image": "bird-dog.png",
+     "image": "thoracic-open-book.svg",
      "unilateral": true
     },
     {
@@ -1379,7 +1379,7 @@
      "target": "8–10",
      "unit": "reps",
      "cue": "Sit with the chair back at mid-upper-back level, hands lightly behind your head. Gently extend over the chair, breathing out, then return. Keep ribs down and do not force the neck back.",
-     "image": "wall-angels.png",
+     "image": "thoracic-extension-chair.svg",
      "unilateral": false
     },
     {
