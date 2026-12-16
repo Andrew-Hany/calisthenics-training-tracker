@@ -343,12 +343,22 @@
    "trainingInstructions": "Complete the back section, then abs and core. Begin back work with wall angels. Record the number of springs used for each expander set.",
    "exercises": [
     {
+     "id": "d2e11",
+     "name": "Segmental cat-cow (thoracic)",
+     "sets": 2,
+     "target": "6 slow cycles",
+     "unit": "cycles",
+     "cue": "Hands under shoulders, knees under hips. Slowly round your upper back toward the ceiling, then reverse: drop the belly, push the chest forward and lift the head. Move segment by segment through the upper back, breathing slowly. Pause 2 seconds at each end.",
+     "image": "segmental-cat-cow.svg",
+     "unilateral": false
+    },
+    {
      "id": "d2e9",
      "name": "Thoracic open-book rotations",
      "sets": 2,
      "target": "8/side",
      "unit": "reps/side",
-     "cue": "Lie on your side with hips and knees bent, knees stacked together. Bottom arm straight in front; top palm on the back of your head, elbow pointing forward. Rotate your chest and elbow open toward the ceiling and behind you, head turning with your chest. Keep knees together and hips still; return slowly.",
+     "cue": "Lie on your side with hips and knees bent, knees stacked together. Bottom arm straight in front; top palm on the back of your head, elbow pointing forward. Rotate your chest and elbow open toward the ceiling and behind you, head turning with your chest. Hold the end position 3 seconds, breathing out. Keep knees together and hips still; return slowly.",
      "image": "thoracic-open-book-v3.svg",
      "unilateral": true
     },
@@ -358,8 +368,18 @@
      "sets": 2,
      "target": "8–10",
      "unit": "reps",
-     "cue": "Sit with the chair back at mid-upper-back level, hands lightly behind your head. Gently extend over the chair, breathing out, then return. Keep ribs down and do not force the neck back.",
+     "cue": "Sit with the chair back at mid-upper-back level, both hands lightly behind your head. Gently extend over the chair, breathing out, and hold 3 seconds. Keep ribs down and do not force the neck back. This opens the range; the lift-offs after it strengthen it.",
      "image": "thoracic-extension-chair-v2.svg",
+     "unilateral": false
+    },
+    {
+     "id": "d2e12",
+     "name": "Prone thoracic extension lift-offs",
+     "sets": 2,
+     "target": "6–8, hold 3 sec",
+     "unit": "reps",
+     "cue": "Lie face down, both palms on the back of your head, elbows wide. Lift your chest and head by extending the upper back only; hips and lower ribs stay down. Hold the top 3 seconds to strengthen the new range, then lower slowly. Do not pull on your neck.",
+     "image": "prone-thoracic-liftoff.svg",
      "unilateral": false
     },
     {
@@ -681,10 +701,12 @@
     {
      "id": "mobility",
      "title": "Mobility",
-     "description": "Thoracic mobility for neck and shoulder health",
+     "description": "Thoracic and back mobility, strengthened at end range",
      "exerciseIds": [
+      "d2e11",
       "d2e9",
-      "d2e10"
+      "d2e10",
+      "d2e12"
      ]
     },
     {
@@ -1372,12 +1394,22 @@
    "trainingInstructions": "Complete the back section, then abs and core. Begin back work with wall angels. Record the number of springs used for each expander set.",
    "exercises": [
     {
+     "id": "d2e11",
+     "name": "Segmental cat-cow (thoracic)",
+     "sets": 2,
+     "target": "6 slow cycles",
+     "unit": "cycles",
+     "cue": "Hands under shoulders, knees under hips. Slowly round your upper back toward the ceiling, then reverse: drop the belly, push the chest forward and lift the head. Move segment by segment through the upper back, breathing slowly. Pause 2 seconds at each end.",
+     "image": "segmental-cat-cow.svg",
+     "unilateral": false
+    },
+    {
      "id": "d2e9",
      "name": "Thoracic open-book rotations",
      "sets": 2,
      "target": "8/side",
      "unit": "reps/side",
-     "cue": "Lie on your side with hips and knees bent, knees stacked together. Bottom arm straight in front; top palm on the back of your head, elbow pointing forward. Rotate your chest and elbow open toward the ceiling and behind you, head turning with your chest. Keep knees together and hips still; return slowly.",
+     "cue": "Lie on your side with hips and knees bent, knees stacked together. Bottom arm straight in front; top palm on the back of your head, elbow pointing forward. Rotate your chest and elbow open toward the ceiling and behind you, head turning with your chest. Hold the end position 3 seconds, breathing out. Keep knees together and hips still; return slowly.",
      "image": "thoracic-open-book-v3.svg",
      "unilateral": true
     },
@@ -1387,8 +1419,18 @@
      "sets": 2,
      "target": "8–10",
      "unit": "reps",
-     "cue": "Sit with the chair back at mid-upper-back level, hands lightly behind your head. Gently extend over the chair, breathing out, then return. Keep ribs down and do not force the neck back.",
+     "cue": "Sit with the chair back at mid-upper-back level, both hands lightly behind your head. Gently extend over the chair, breathing out, and hold 3 seconds. Keep ribs down and do not force the neck back. This opens the range; the lift-offs after it strengthen it.",
      "image": "thoracic-extension-chair-v2.svg",
+     "unilateral": false
+    },
+    {
+     "id": "d2e12",
+     "name": "Prone thoracic extension lift-offs",
+     "sets": 2,
+     "target": "6–8, hold 3 sec",
+     "unit": "reps",
+     "cue": "Lie face down, both palms on the back of your head, elbows wide. Lift your chest and head by extending the upper back only; hips and lower ribs stay down. Hold the top 3 seconds to strengthen the new range, then lower slowly. Do not pull on your neck.",
+     "image": "prone-thoracic-liftoff.svg",
      "unilateral": false
     },
     {
@@ -1651,10 +1693,12 @@
     {
      "id": "mobility",
      "title": "Mobility",
-     "description": "Thoracic mobility for neck and shoulder health",
+     "description": "Thoracic and back mobility, strengthened at end range",
      "exerciseIds": [
+      "d2e11",
       "d2e9",
-      "d2e10"
+      "d2e10",
+      "d2e12"
      ]
     },
     {
