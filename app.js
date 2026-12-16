@@ -354,6 +354,46 @@ document.addEventListener('click',event=>{
   panel.hidden=!panel.hidden;
   toggle.setAttribute('aria-expanded',String(!panel.hidden));
 });
+function openMuscleExercises(muscleName){
+  const logs=groupActivities().filter(inSelectedYear).sort((a,b)=>a.date.localeCompare(b.date));
+  const seen=new Map();
+  for(const ex of allExercises()){
+    const rule=muscleRoles(ex.name); if(!rule) continue;
+    const role=rule.main.includes(muscleName)?'Main':(rule.helpers.includes(muscleName)||rule.stabilizers.includes(muscleName))?'Assisting':null;
+    if(!role||seen.has(ex.name)) continue;
+    const history=logs.map(a=>({date:a.date,value:bestOf(a,ex)})).filter(x=>x.value>0);
+    seen.set(ex.name,{ex,role,history,best:history.length?Math.max(...history.map(x=>x.value)):0});
+  }
+  const items=[...seen.values()].sort((a,b)=>(a.role===b.role?b.best-a.best:a.role==='Main'?-1:1));
+  const sheet=document.createElement('dialog'); sheet.className='muscle-sheet';
+  const row=item=>`<button type="button" class="muscle-exercise" data-exercise="${esc(item.ex.name)}"><img src="assets/${esc(item.ex.image)}" alt=""><span><b>${esc(item.ex.name)}</b><small>${item.role}${item.best?` · Best ${item.best} ${esc(item.ex.unit)}`:''}</small></span></button>`;
+  sheet.innerHTML=`<header><h2>${esc(muscleName)}</h2><button type="button" class="sheet-close" aria-label="Close">×</button></header>
+    <div class="muscle-exercise-list">${items.length?items.map(row).join(''):'<p>No exercises mapped to this muscle yet.</p>'}</div>
+    <div class="muscle-chart" hidden></div>`;
+  document.body.append(sheet);
+  sheet.querySelector('.sheet-close').onclick=()=>sheet.close();
+  sheet.addEventListener('close',()=>sheet.remove(),{once:true});
+  sheet.querySelectorAll('.muscle-exercise').forEach(btn=>btn.onclick=()=>{
+    const item=seen.get(btn.dataset.exercise), chart=sheet.querySelector('.muscle-chart');
+    sheet.querySelectorAll('.muscle-exercise').forEach(b=>b.classList.toggle('selected',b===btn));
+    if(!item.history.length){chart.hidden=false;chart.innerHTML=`<h3>${esc(item.ex.name)}</h3><p>No sets logged yet.</p>`;return;}
+    const w=320,h=140,pad=28,vals=item.history.map(x=>x.value),max=Math.max(...vals),min=Math.min(...vals,0);
+    const x=i=>item.history.length===1?w/2:pad+i*(w-2*pad)/(item.history.length-1);
+    const y=v=>h-pad-(v-min)*(h-2*pad)/Math.max(max-min,1);
+    const points=item.history.map((p,i)=>`${x(i)},${y(p.value)}`).join(' ');
+    chart.hidden=false;
+    chart.innerHTML=`<h3>${esc(item.ex.name)}</h3><p>Best set each session</p>
+      <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(item.ex.name)} progress">
+      <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#d8ddd9"/>
+      <polyline points="${points}" fill="none" stroke="#12686a" stroke-width="2.5" stroke-linejoin="round"/>
+      ${item.history.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.value)}" r="3.5" fill="#12686a"><title>${p.date}: ${p.value}</title></circle><text x="${x(i)}" y="${y(p.value)-8}" text-anchor="middle" font-size="11" fill="#17313b">${p.value}</text>`).join('')}
+      <text x="${pad}" y="${h-6}" font-size="10" fill="#6b7a7d">${item.history[0].date.slice(5)}</text>
+      <text x="${w-pad}" y="${h-6}" text-anchor="end" font-size="10" fill="#6b7a7d">${item.history.at(-1).date.slice(5)}</text></svg>`;
+    chart.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  sheet.showModal();
+}
+
 function renderMuscleMap(){
   const logs=groupActivities().filter(inSelectedYear);
   const anchor=yearAnchor();
@@ -415,7 +455,9 @@ function renderMuscleMap(){
       return `<div tabindex="0" aria-label="${short(week)}: ${count} sets" title="${count} sets"><b>${count||'–'}</b><i style="height:${count?Math.max(6,Math.round(55*count/max)):0}px"></i><small>${short(week)}</small></div>`;
     }).join('');
     panel.querySelector('.muscle-info').innerHTML=`<p class="small-muted">Sets per week</p>
-      <div class="muscle-weeks" aria-label="Eight weeks of sets for ${name}">${bars}</div>`;
+      <div class="muscle-weeks" aria-label="Eight weeks of sets for ${name}">${bars}</div>
+      <button type="button" class="view-exercises">View exercises</button>`;
+    panel.querySelector('.view-exercises').onclick=()=>openMuscleExercises(name);
   }
   select.onchange=()=>choose(select.value);
   panel.onclick=e=>{const target=e.target.closest('[data-muscle]');if(target)choose(target.dataset.muscle)};
