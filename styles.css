@@ -199,3 +199,10 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .best-badge{margin-left:auto;text-align:center;background:#eef6f3;border:1px solid #bfd9d2;border-radius:12px;padding:8px 10px;min-width:58px}
 .best-badge strong{display:block;font-family:Georgia,serif;font-size:22px;font-weight:normal;color:var(--teal);line-height:1}
 .best-badge small{color:var(--muted);font-size:10px}
+
+.muscle-exercise-list{gap:0}
+.muscle-exercise{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:11px 4px;justify-content:space-between;min-height:76px}
+.muscle-exercise:first-child{border-top:0}
+.muscle-exercise.selected{background:#eef6f3;border-radius:12px}
+.muscle-exercise>strong{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap;font-size:16px;color:var(--teal);flex:none}
+.muscle-exercise>strong small{font-size:10px;font-weight:normal;color:var(--muted)}
