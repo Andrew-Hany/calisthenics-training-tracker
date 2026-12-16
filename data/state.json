@@ -11,63 +11,53 @@
    "trainingInstructions": "Complete the chest and legs sections. Choose the squat level you can control and keep push-up reps clean.",
    "exercises": [
     {
-     "id": "d4e9",
-     "name": "Deep squat hold + pry",
-     "sets": 2,
-     "target": "45–60 sec",
-     "unit": "sec",
-     "cue": "Sink into your deepest squat, heels flat. Elbows inside knees, gently pry knees out, shift side to side and reach one hand to the floor. Chest up, breathe slowly.",
-     "image": "deep-squat-pry.svg",
-     "unilateral": false
-    },
-    {
-     "id": "d4e10",
-     "name": "90/90 hip rotations",
-     "sets": 2,
-     "target": "6/side, hold 3 sec",
-     "unit": "reps/side",
-     "cue": "Seated 90/90: front shin and back shin flat on the floor, knees bent 90 degrees. Rotate both knees to the other side, chest tall. Hold each end position 3 seconds.",
-     "image": "hip-90-90-rotations-v2.svg",
-     "unilateral": true
-    },
-    {
-     "id": "d4e11",
-     "name": "Seated hip internal rotation lift-offs",
-     "sets": 2,
-     "target": "6/side, hold 3 sec",
-     "unit": "reps/side",
-     "cue": "Deer position: back leg bent and opened behind you. Lift the back foot off the floor by rotating the hip only, knee staying down. Hold 3 seconds, lower slowly.",
-     "image": "hip-90-90-liftoffs.svg",
-     "unilateral": true
-    },
-    {
-     "id": "d4e12",
-     "name": "Seated good morning (straddle)",
-     "sets": 2,
-     "target": "8, hold 2 sec",
+     "id": "d4e19",
+     "name": "Tailor pose",
+     "sets": 3,
+     "target": "8-10 + hold 20 sec",
      "unit": "reps",
-     "cue": "Seated with legs wide, knees straight, hands behind your head. Hinge from the hips with a flat back, chest leading toward the floor. Hold 2 seconds, return with a flat back.",
-     "image": "seated-good-morning.svg",
+     "cue": "Back to wall, soles together, knees wide. Slowly pull knees down with glutes, hold deepest last rep squeezing. Inner legs and external rotation.",
+     "image": "tailor-pose.svg",
      "unilateral": false
     },
     {
-     "id": "d4e13",
-     "name": "Straddle leg lifts",
+     "id": "d4e16",
+     "name": "Horse stance squats",
+     "sets": 3,
+     "target": "8-10 + hold 20 sec",
+     "unit": "reps",
+     "cue": "Very wide stance, chest up, knees pulled out over toes. Squat down and up slowly, hold bottom last rep. Widen feet only if hips below knees and no hip pinch.",
+     "image": "horse-stance.svg",
+     "unilateral": false
+    },
+    {
+     "id": "d4e20",
+     "name": "Isometric middle split",
+     "sets": 3,
+     "target": "30-45 sec",
+     "unit": "sec",
+     "cue": "Feet on socks or towels, hands supported on floor or chair. Slide wide, contract inner thighs as if pulling floor together, hold. Slide in if shaking or pinching.",
+     "image": "isometric-middle-split.svg",
+     "unilateral": false
+    },
+    {
+     "id": "d4e21",
+     "name": "Couch stretch",
      "sets": 2,
-     "target": "8/leg, hold 2 sec",
-     "unit": "reps/leg",
-     "cue": "Seated in a wide straddle, hands beside your hips, chest tall. Lift one straight leg off the floor as high as you can without leaning back. Hold 2 seconds.",
-     "image": "straddle-leg-lifts.svg",
+     "target": "40-60 sec/side",
+     "unit": "sec/side",
+     "cue": "Back shin up wall or couch, front foot flat. Tuck pelvis, squeeze glute, torso upright. Front thigh and hip flexor stretch.",
+     "image": "couch-stretch.svg",
      "unilateral": true
     },
     {
-     "id": "d4e14",
-     "name": "Active straight leg raises",
+     "id": "d4e22",
+     "name": "Soleus stretch (bent knee)",
      "sets": 2,
-     "target": "6/leg, hold 3 sec",
-     "unit": "reps/leg",
-     "cue": "Lying on your back, one leg flat. Raise the other leg straight as high as possible, knee locked, toes pulled back, hips staying down. Hold 3 seconds to strengthen the hamstring end range.",
-     "image": "active-straight-leg-raises.svg",
+     "target": "40-60 sec/side",
+     "unit": "sec/side",
+     "cue": "Half kneeling, front heel down, knee bent driving forward over toes. Deep calf and ankle mobility.",
+     "image": "soleus-stretch.svg",
      "unilateral": true
     },
     {
@@ -366,14 +356,13 @@
     {
      "id": "mobility",
      "title": "Mobility",
-     "description": "Hip and hamstring mobility, strengthened at end range",
+     "description": "Whole-leg mobility for hips and splits, strengthened at end range",
      "exerciseIds": [
-      "d4e9",
-      "d4e10",
-      "d4e11",
-      "d4e12",
-      "d4e13",
-      "d4e14"
+      "d4e19",
+      "d4e16",
+      "d4e20",
+      "d4e21",
+      "d4e22"
      ]
     },
     {
@@ -1002,40 +991,10 @@
    "trainingInstructions": "Complete the chest and legs sections. Choose the squat level you can control and keep push-up reps clean.",
    "exercises": [
     {
-     "id": "d4e9",
-     "name": "Deep squat hold + pry",
-     "sets": 2,
-     "target": "45–60 sec",
-     "unit": "sec",
-     "cue": "Sink into your deepest squat, heels flat. Elbows inside knees, gently pry knees out, shift side to side and reach one hand to the floor. Chest up, breathe slowly.",
-     "image": "deep-squat-pry.svg",
-     "unilateral": false
-    },
-    {
-     "id": "d4e10",
-     "name": "90/90 hip rotations",
-     "sets": 2,
-     "target": "6/side, hold 3 sec",
-     "unit": "reps/side",
-     "cue": "Seated 90/90: front shin and back shin flat on the floor, knees bent 90 degrees. Rotate both knees to the other side, chest tall. Hold each end position 3 seconds.",
-     "image": "hip-90-90-rotations-v2.svg",
-     "unilateral": true
-    },
-    {
-     "id": "d4e11",
-     "name": "Seated hip internal rotation lift-offs",
-     "sets": 2,
-     "target": "6/side, hold 3 sec",
-     "unit": "reps/side",
-     "cue": "Deer position: back leg bent and opened behind you. Lift the back foot off the floor by rotating the hip only, knee staying down. Hold 3 seconds, lower slowly.",
-     "image": "hip-90-90-liftoffs.svg",
-     "unilateral": true
-    },
-    {
      "id": "d4e12",
      "name": "Seated good morning (straddle)",
-     "sets": 2,
-     "target": "8, hold 2 sec",
+     "sets": 3,
+     "target": "8-10 + hold 20 sec",
      "unit": "reps",
      "cue": "Seated with legs wide, knees straight, hands behind your head. Hinge from the hips with a flat back, chest leading toward the floor. Hold 2 seconds, return with a flat back.",
      "image": "seated-good-morning.svg",
@@ -1052,13 +1011,43 @@
      "unilateral": true
     },
     {
-     "id": "d4e14",
-     "name": "Active straight leg raises",
+     "id": "d4e15",
+     "name": "Frog rockbacks",
      "sets": 2,
-     "target": "6/leg, hold 3 sec",
-     "unit": "reps/leg",
-     "cue": "Lying on your back, one leg flat. Raise the other leg straight as high as possible, knee locked, toes pulled back, hips staying down. Hold 3 seconds to strengthen the hamstring end range.",
-     "image": "active-straight-leg-raises.svg",
+     "target": "8 + hold 30 sec",
+     "unit": "reps",
+     "cue": "Forearms and knees on floor, knees wide, shins parallel. Rock hips back and forward slowly, hold deepest 30 seconds. Inner legs.",
+     "image": "frog-rockbacks.svg",
+     "unilateral": false
+    },
+    {
+     "id": "d4e10",
+     "name": "90/90 hip rotations",
+     "sets": 2,
+     "target": "6/side, hold 3 sec",
+     "unit": "reps/side",
+     "cue": "Seated 90/90: front shin and back shin flat on the floor, knees bent 90 degrees. Rotate both knees to the other side, chest tall. Hold each end position 3 seconds.",
+     "image": "hip-90-90-rotations-v2.svg",
+     "unilateral": true
+    },
+    {
+     "id": "d4e23",
+     "name": "Pigeon pose",
+     "sets": 2,
+     "target": "45 sec/side",
+     "unit": "sec/side",
+     "cue": "Front leg bent across front, back leg straight behind. Torso upright, then lower over front shin if comfortable. Outer hip and glutes.",
+     "image": "pigeon-pose.svg",
+     "unilateral": true
+    },
+    {
+     "id": "d4e18",
+     "name": "Cossack squats",
+     "sets": 2,
+     "target": "6/side slow",
+     "unit": "reps/side",
+     "cue": "Wide stance, shift deep to one side heel flat, other leg straight toes up. Slow descent, torso tall.",
+     "image": "cossack-squats.svg",
      "unilateral": true
     },
     {
@@ -1490,14 +1479,14 @@
     {
      "id": "mobility",
      "title": "Mobility",
-     "description": "Hip and hamstring mobility, strengthened at end range",
+     "description": "Whole-leg mobility for hips and splits, strengthened at end range",
      "exerciseIds": [
-      "d4e9",
-      "d4e10",
-      "d4e11",
       "d4e12",
       "d4e13",
-      "d4e14"
+      "d4e15",
+      "d4e10",
+      "d4e23",
+      "d4e18"
      ]
     },
     {
