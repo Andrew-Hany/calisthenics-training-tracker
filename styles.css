@@ -192,3 +192,10 @@ body.overlay-open{overflow:hidden}.program-backdrop{position:fixed;inset:0;z-ind
 .button.dark,.button.secondary{background:#eef6f3;color:var(--teal);border:1px solid var(--teal)}
 .button.small,.text-button{padding:9px 14px;font-size:13px}
 .program-link{color:var(--teal);font-weight:600}
+
+.muscle-exercise-text{flex:1;min-width:0}
+.role-main{color:var(--teal);font-weight:700}
+.role-assisting{color:#c47b3a;font-weight:700}
+.best-badge{margin-left:auto;text-align:center;background:#eef6f3;border:1px solid #bfd9d2;border-radius:12px;padding:8px 10px;min-width:58px}
+.best-badge strong{display:block;font-family:Georgia,serif;font-size:22px;font-weight:normal;color:var(--teal);line-height:1}
+.best-badge small{color:var(--muted);font-size:10px}

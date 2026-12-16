@@ -366,7 +366,7 @@ function openMuscleExercises(muscleName){
   }
   const items=[...seen.values()].sort((a,b)=>(a.role===b.role?b.best-a.best:a.role==='Main'?-1:1));
   const sheet=document.createElement('dialog'); sheet.className='muscle-sheet';
-  const row=item=>`<button type="button" class="muscle-exercise" data-exercise="${esc(item.ex.name)}"><img src="assets/${esc(item.ex.image)}" alt=""><span><b>${esc(item.ex.name)}</b><small>${item.role}${item.best?` · Best ${item.best} ${esc(item.ex.unit)}`:''}</small></span></button>`;
+  const row=item=>`<button type="button" class="muscle-exercise" data-exercise="${esc(item.ex.name)}"><img src="assets/${esc(item.ex.image)}" alt=""><span class="muscle-exercise-text"><b>${esc(item.ex.name)}</b><small class="role-${item.role.toLowerCase()}">${item.role}</small></span>${item.best?`<span class="best-badge"><strong>${item.best}</strong><small>${esc(item.ex.unit)}</small></span>`:''}</button>`;
   sheet.innerHTML=`<header><h2>${esc(muscleName)}</h2><button type="button" class="sheet-close" aria-label="Close">×</button></header>
     <div class="muscle-exercise-list">${items.length?items.map(row).join(''):'<p>No exercises mapped to this muscle yet.</p>'}</div>
     <div class="muscle-chart" hidden></div>`;
