@@ -343,6 +343,26 @@
    "trainingInstructions": "Complete the back section, then abs and core. Begin back work with wall angels. Record the number of springs used for each expander set.",
    "exercises": [
     {
+     "id": "d2e9",
+     "name": "Thoracic open-book rotations",
+     "sets": 2,
+     "target": "8/side",
+     "unit": "reps/side",
+     "cue": "Lie on your side with knees bent and stacked. Reach the top arm across, then rotate your upper back open, following the hand with your eyes. Keep knees together; move from the upper back, not the lower back.",
+     "image": "bird-dog.png",
+     "unilateral": true
+    },
+    {
+     "id": "d2e10",
+     "name": "Thoracic extension over chair back",
+     "sets": 2,
+     "target": "8–10",
+     "unit": "reps",
+     "cue": "Sit with the chair back at mid-upper-back level, hands lightly behind your head. Gently extend over the chair, breathing out, then return. Keep ribs down and do not force the neck back.",
+     "image": "wall-angels.png",
+     "unilateral": false
+    },
+    {
      "id": "d2e5",
      "name": "Wall angels (wall slides)",
      "sets": 2,
@@ -1342,6 +1362,26 @@
    "planVersion": "abc-2026",
    "trainingInstructions": "Complete the back section, then abs and core. Begin back work with wall angels. Record the number of springs used for each expander set.",
    "exercises": [
+    {
+     "id": "d2e9",
+     "name": "Thoracic open-book rotations",
+     "sets": 2,
+     "target": "8/side",
+     "unit": "reps/side",
+     "cue": "Lie on your side with knees bent and stacked. Reach the top arm across, then rotate your upper back open, following the hand with your eyes. Keep knees together; move from the upper back, not the lower back.",
+     "image": "bird-dog.png",
+     "unilateral": true
+    },
+    {
+     "id": "d2e10",
+     "name": "Thoracic extension over chair back",
+     "sets": 2,
+     "target": "8–10",
+     "unit": "reps",
+     "cue": "Sit with the chair back at mid-upper-back level, hands lightly behind your head. Gently extend over the chair, breathing out, then return. Keep ribs down and do not force the neck back.",
+     "image": "wall-angels.png",
+     "unilateral": false
+    },
     {
      "id": "d2e5",
      "name": "Wall angels (wall slides)",
