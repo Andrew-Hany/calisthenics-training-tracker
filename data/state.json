@@ -679,6 +679,15 @@
    },
    "sections": [
     {
+     "id": "mobility",
+     "title": "Mobility",
+     "description": "Thoracic mobility for neck and shoulder health",
+     "exerciseIds": [
+      "d2e9",
+      "d2e10"
+     ]
+    },
+    {
      "id": "back",
      "title": "Back",
      "description": "Upper-back strength and shoulder control",
@@ -1639,6 +1648,15 @@
     ]
    },
    "sections": [
+    {
+     "id": "mobility",
+     "title": "Mobility",
+     "description": "Thoracic mobility for neck and shoulder health",
+     "exerciseIds": [
+      "d2e9",
+      "d2e10"
+     ]
+    },
     {
      "id": "back",
      "title": "Back",
