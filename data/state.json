@@ -61,6 +61,16 @@
      "unilateral": true
     },
     {
+     "id": "d4e24",
+     "name": "Ankle rocks (knee to wall)",
+     "sets": 2,
+     "target": "10/side",
+     "unit": "reps/side",
+     "cue": "Half kneeling, front foot flat and still, heel down. Only the knee travels forward over toes, hold 2 seconds, return. Foot must not move or heel lift.",
+     "image": "ankle-rocks.svg",
+     "unilateral": true
+    },
+    {
      "id": "d1e1",
      "name": "Archer push-ups (assisted if needed)",
      "sets": 3,
@@ -362,7 +372,8 @@
       "d4e16",
       "d4e20",
       "d4e21",
-      "d4e22"
+      "d4e22",
+      "d4e24"
      ]
     },
     {
