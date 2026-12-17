@@ -104,7 +104,7 @@ const editableDayForActivity=activity=>{const current=state.program[activity.day
 const activityExercises=activity=>dayForActivity(activity).exercises.filter(ex=>!activity.groupId||exerciseGroupId(ex.id)===activity.groupId).map(ex=>exerciseAtLevel(ex,activity.progressionLevel||'assisted-pistol'));
 const allExercises=()=>state.program.flatMap(d=>d.exercises.flatMap(ex=>ex.levels?ex.levels.map(level=>exerciseAtLevel(ex,level.id)):[ex]));
 const activityFor=(date,day)=>state.activities.find(a=>a.date===date&&a.day===day);
-const exerciseGroupId=id=>({d1:'chest',d2:'back',d3:'core',d4:'legs',d5:'skills'})[String(id).slice(0,2)]||'other';
+const exerciseGroupId=id=>state.program.flatMap(day=>day.sections||[]).find(section=>(section.exerciseIds||[]).includes(id))?.id||({d1:'chest',d2:'back',d3:'core',d4:'legs',d5:'skills'})[String(id).slice(0,2)]||'other';
 const exerciseGroupTitle=id=>state.program.flatMap(day=>day.sections||[]).find(section=>section.id===id)?.title||'Other exercises';
 const groupActivities=()=>state.activities.flatMap(activity=>{
   const grouped=new Map();
