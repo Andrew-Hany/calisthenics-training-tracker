@@ -71,6 +71,7 @@ main.addEventListener('click',event=>selectPacePoint(event.target));
 main.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest?.('[data-pace-point]')){event.preventDefault();selectPacePoint(event.target)}});
 let state={program:[],baselines:[],activities:[],runs:[],rides:[],vo2Readings:[]};
 let view='home',selectedActivityDate=null;
+let stateLoaded=false,pendingProgramDay=null;
 const savedYear=Number(localStorage.getItem('trainingYear'));
 let selectedYear=[2026,2027,2028].includes(savedYear)?savedYear:Math.max(2026,Math.min(2028,new Date().getFullYear()));
 $('#year-filter').value=String(selectedYear);
@@ -519,7 +520,7 @@ function programSectionsHTML(day,selected){return daySections(day).map((section,
   return exerciseGroupHTML(day,section,index,`<div class="overlay-exercises">${cards}</div>`,'plan');
 }).join('')}
 function openProgramDay(number){
-  const day=state.program[number-1];if(!day)return;
+  const day=state.program[number-1];if(!day){pendingProgramDay=number;return}
   const date=todayISO(),root=$('#program-overlay-root'),selected=chosenPistolLevel();
   const hadOverlay=Boolean(root.querySelector('.program-overlay'));
   const openGroups=new Set([...root.querySelectorAll('.exercise-group[open]')].map(group=>group.dataset.group));
@@ -732,9 +733,9 @@ function renderActivities(){const days=dayEntries();
   main.querySelectorAll('.open-day').forEach(b=>b.addEventListener('click',()=>openDayView(b.dataset.date)));
 }
 
-function render(){renderWeekDots();if(view==='home')renderHome();else if(view==='calisthenics')renderCalisthenics();else if(view==='workout')renderWorkout();else if(view==='running'&&!runningFormOpen)renderRunningOverview();else if(view==='cycling'&&!cyclingFormOpen)renderCyclingOverview();else if(view==='running'||view==='cycling')renderEndurance(view);else if(view==='day')renderDayView();else renderActivities()}
+function render(){if(!stateLoaded)return;renderWeekDots();if(view==='home')renderHome();else if(view==='calisthenics')renderCalisthenics();else if(view==='workout')renderWorkout();else if(view==='running'&&!runningFormOpen)renderRunningOverview();else if(view==='cycling'&&!cyclingFormOpen)renderCyclingOverview();else if(view==='running'||view==='cycling')renderEndurance(view);else if(view==='day')renderDayView();else renderActivities()}
 async function loadState(){const response=await fetch('data/state.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not read the Excel log');state=await response.json()}
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{enduranceEdit=null;runningFormOpen=false;cyclingFormOpen=false;nav(button.dataset.view)}));
 $('#year-filter').addEventListener('change',event=>{selectedYear=Number(event.target.value);localStorage.setItem('trainingYear',String(selectedYear));$('#crumb').textContent=(view==='workout'?`WORKOUT / DAY ${workoutDay}`:`${view.toUpperCase()} / ${selectedYear}`);if(view==='workout'||runningFormOpen||cyclingFormOpen)return;render()});
 document.querySelectorAll('#week-dots button').forEach(button=>button.addEventListener('click',()=>openProgramDay(Number(button.dataset.day))));
-try{await loadState();$('#crumb').textContent=`HOME / ${selectedYear}`;render()}catch(error){main.innerHTML=`<div class="panel"><h1>Could not open the training log</h1><p class="error">${esc(error.message)}</p><p>Keep the local website launcher running, then reload this page.</p></div>`;$('#save-status').textContent='Snapshot unavailable'}
+try{await loadState();stateLoaded=true;$('#crumb').textContent=(view==='workout'?`WORKOUT / DAY ${workoutDay}`:`${view.toUpperCase()} / ${selectedYear}`);render();if(pendingProgramDay){const pending=pendingProgramDay;pendingProgramDay=null;openProgramDay(pending)}}catch(error){main.innerHTML=`<div class="panel"><h1>Could not open the training log</h1><p class="error">${esc(error.message)}</p><p>Keep the local website launcher running, then reload this page.</p></div>`;$('#save-status').textContent='Snapshot unavailable'}
