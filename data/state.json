@@ -2857,6 +2857,31 @@
    "intervalPace": "",
    "best5kSeconds": null,
    "best10kSeconds": null
+  },
+  {
+   "id": "strava-run-2026-12-21-1825",
+   "date": "2026-12-21",
+   "distanceKm": 8.04,
+   "durationSeconds": 3282,
+   "avgPace": "6:48/km",
+   "avgHr": 166,
+   "restingHr": null,
+   "vo2max": null,
+   "route": "",
+   "effort": "Moderate 6/10",
+   "notes": "Elevation gain 14 m, 581 active kcal, avg power 179 W, cadence 166 spm.",
+   "bestPaces": {
+    "400m": "5:13/km",
+    "1/2 mile": "5:39/km",
+    "1K": "5:53/km",
+    "1 mile": "6:19/km",
+    "2 mile": "6:37/km",
+    "5K": "6:47/km"
+   },
+   "runType": "Easy long",
+   "intervalPace": "",
+   "best5kSeconds": 2034,
+   "best10kSeconds": null
   }
  ],
  "rides": [
