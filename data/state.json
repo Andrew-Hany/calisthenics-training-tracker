@@ -2307,7 +2307,7 @@
       "day": 1,
       "form": "",
       "discomfort": "",
-      "notes": "Chest done; legs still to do.",
+      "notes": "Chest and mobility done; legs still to do.",
       "sets": {
         "d1e5": [
           20,
@@ -2327,6 +2327,32 @@
         "d1e4": [
           10,
           6
+        ],
+        "d4e19": [
+          8,
+          8
+        ],
+        "d4e16": [
+          10,
+          8,
+          10
+        ],
+        "d4e20": [
+          40,
+          45,
+          50
+        ],
+        "d4e21": [
+          {
+            "left": 40,
+            "right": 40
+          }
+        ],
+        "d4e22": [
+          {
+            "left": 36,
+            "right": 36
+          }
         ]
       },
       "springs": {}
