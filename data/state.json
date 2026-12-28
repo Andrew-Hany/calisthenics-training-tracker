@@ -2301,6 +2301,35 @@
         ]
       },
       "springs": {}
+    },
+    {
+      "date": "2026-12-28",
+      "day": 1,
+      "form": "",
+      "discomfort": "",
+      "notes": "Chest done; legs still to do.",
+      "sets": {
+        "d1e5": [
+          20,
+          20,
+          20
+        ],
+        "d1e3": [
+          {
+            "left": 3,
+            "right": 3
+          },
+          {
+            "left": 10,
+            "right": 7
+          }
+        ],
+        "d1e4": [
+          10,
+          6
+        ]
+      },
+      "springs": {}
     }
   ],
   "runs": [
