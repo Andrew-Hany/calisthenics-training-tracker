@@ -150,11 +150,11 @@ function skills(){const defs=[
   {goal:'Pistol squat',step:'Pistol negatives',rule:'Assisted pistols 3 × 8 each leg',day:4,check:a=>a.progressionLevel==='assisted-pistol'&&setPass(a,'d4e1',8,3,true)}
 ];return defs.map(d=>({...d,met:new Set(state.activities.filter(a=>a.form==='Good'&&a.discomfort==='None'&&d.check(a)).map(a=>a.date)).size}))}
 function toast(message,bad=false){const el=$('#toast');el.textContent=message;el.classList.add('show');el.classList.toggle('error',bad);clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3800)}
-function nav(next){view=next;document.querySelectorAll('[data-view]').forEach(el=>{
+function nav(next){view=next;if(next==='activities')history.replaceState(null,'','#/'+(activitiesTab==='labs'?'labtest':'activities'));document.querySelectorAll('[data-view]').forEach(el=>{
   const selected=el.dataset.view===(next==='workout'?'calisthenics':next);
   el.classList.toggle('active',selected);
   if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
-});$('#crumb').textContent=(next==='workout'?`WORKOUT / DAY ${workoutDay}`:`${next.toUpperCase()} / ${selectedYear}`);render();window.scrollTo({top:0,behavior:'smooth'})}
+});$('#crumb').textContent=(next==='workout'?`WORKOUT / DAY ${workoutDay}`:`${next.toUpperCase()} / ${selectedYear}`);if(location.hash==='#/labtest'){view='activities';activitiesTab='labs'}else if(location.hash==='#/activities'){view='activities'}render();window.scrollTo({top:0,behavior:'smooth'})}
 function openWorkout(day,date=todayISO(),groupId=null){workoutDay=day;workoutDate=date;workoutOriginDate=activityFor(date,day)?date:null;workoutOpenGroup=groupId;workoutPistolLevel=chosenPistolLevel();workoutPistolDrafts={};nav('workout')}
 
 const weekDate=day=>{const d=weekStart(todayISO());d.setDate(d.getDate()+day-1);return localISO(d)};
@@ -789,7 +789,7 @@ function renderActivities(){
   body=days.length?`<div class="activity-list">${days.map(d=>`<article class="activity"><div><div class="eyebrow">${esc(pretty(d.date))}</div><div class="activity-title">${esc(daySummary(d))}</div></div><div class="activity-right"><button class="button secondary small open-day" data-date="${d.date}">Open</button></div></article>`).join('')}</div>`:`<div class="panel empty">No activities in ${selectedYear}.</div>`;
  }
  main.innerHTML=`<div class="page-head"><div><div class="eyebrow">YOUR HISTORY</div><h1>Activities</h1></div></div>${tabs}${body}`;
- main.querySelectorAll('[data-activities-tab]').forEach(b=>b.onclick=()=>{activitiesTab=b.dataset.activitiesTab;renderActivities()});
+ main.querySelectorAll('[data-activities-tab]').forEach(b=>b.onclick=()=>{activitiesTab=b.dataset.activitiesTab;history.replaceState(null,'','#/'+(activitiesTab==='labs'?'labtest':'activities'));renderActivities()});
  main.querySelectorAll('.open-day').forEach(b=>b.addEventListener('click',()=>openDayView(b.dataset.date)));
 }
 
