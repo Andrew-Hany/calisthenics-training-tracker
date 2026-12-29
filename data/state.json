@@ -4799,8 +4799,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 15,
-            "rangeNote": "Reference range from your lab report, man age 26"
+            "refHigh": 13,
+            "rangeNote": "Man age 26: age/2 = 13 mm/h upper limit"
           },
           {
             "name": "S-Rheumatoid factor",
@@ -5035,8 +5035,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 15,
-            "rangeNote": "Reference range from your lab report, man age 26"
+            "refHigh": 13,
+            "rangeNote": "Man age 26: age/2 = 13 mm/h upper limit"
           },
           {
             "name": "E-RDW",
