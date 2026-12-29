@@ -70,7 +70,7 @@ function selectPacePoint(target){
 main.addEventListener('click',event=>selectPacePoint(event.target));
 main.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest?.('[data-pace-point]')){event.preventDefault();selectPacePoint(event.target)}});
 let state={program:[],baselines:[],activities:[],runs:[],rides:[],vo2Readings:[]};
-let view='home',selectedActivityDate=null;
+let view='home',selectedActivityDate=null,activitiesTab='activities';
 let stateLoaded=false,pendingProgramDay=null;
 const savedYear=Number(localStorage.getItem('trainingYear'));
 let selectedYear=[2026,2027,2028].includes(savedYear)?savedYear:Math.max(2026,Math.min(2028,new Date().getFullYear()));
@@ -760,9 +760,31 @@ function renderDayView(){const d=dayEntries().find(x=>x.date===selectedActivityD
   else{main.style.transform='';main.style.opacity=''}dragging=false};
 }
 
-function renderActivities(){const days=dayEntries();
-  main.innerHTML=`<div class="page-head"><div><div class="eyebrow">YOUR TRAINING HISTORY</div><h1>Activities</h1><p>One card per day. Open a day to see everything you did, calisthenics and cardio together.</p></div></div>${days.length?`<div class="activity-list">${days.map(d=>`<article class="activity"><div><div class="eyebrow">${esc(pretty(d.date))}</div><div class="activity-title">${esc(daySummary(d))}</div></div><div class="activity-right"><button class="button secondary small open-day" data-date="${d.date}">Open</button></div></article>`).join('')}</div>`:`<div class="panel empty">No activities in ${selectedYear}.</div>`}`;
-  main.querySelectorAll('.open-day').forEach(b=>b.addEventListener('click',()=>openDayView(b.dataset.date)));
+function labChart(test){
+ const results=[...(test.results||[])].sort((x,y)=>x.date.localeCompare(y.date));
+ if(!results.length)return `<div class="lab-empty">No results yet</div>`;
+ const vals=results.map(r=>r.value),lo=Math.min(...vals,test.refLow??Infinity),hi=Math.max(...vals,test.refHigh??-Infinity),pad=Math.max((hi-lo)*.2,Math.abs(hi)*.05,1),min=lo-pad,max=hi+pad;
+ const W=640,H=220,L=58,R=18,T=24,B=36,pw=W-L-R,ph=H-T-B,y=v=>T+ph-((v-min)/(max-min))*ph,x=i=>results.length===1?L+pw/2:L+pw*i/(results.length-1);
+ const band=(test.refLow!=null&&test.refHigh!=null)?`<rect x="${L}" y="${y(test.refHigh)}" width="${pw}" height="${Math.max(2,y(test.refLow)-y(test.refHigh))}" class="nutrition-band"/><text x="${W-R}" y="${y(test.refHigh)-5}" text-anchor="end" class="nutrition-target-label">Ref ${test.refLow}–${test.refHigh}</text>`:'';
+ const pts=results.map((r,i)=>`${x(i)},${y(r.value)}`).join(' ');
+ return `<svg class="nutrition-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(test.name)} over time">${band}<line x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}" class="nutrition-axis-line"/>${results.length>1?`<polyline points="${pts}" class="nutrition-avg-line"/>`:''}${results.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r.value)}" r="5" class="lab-point"/><text x="${x(i)}" y="${y(r.value)-10}" text-anchor="middle" class="nutrition-bar-value">${r.value}</text><text x="${x(i)}" y="${H-12}" text-anchor="middle" class="nutrition-date">${r.date.slice(0,7)}</text>`).join('')}</svg>`;
+}
+function renderActivities(){
+ const tabs=`<div class="activities-tabs" role="tablist">${[['activities','Activities'],['food','Food'],['labs','Lab tests']].map(([id,label])=>`<button type="button" data-activities-tab="${id}" class="${activitiesTab===id?'active':''}">${label}</button>`).join('')}</div>`;
+ let body='';
+ if(activitiesTab==='food'){
+  const days=nutritionDays().filter(inSelectedYear).sort((x,y)=>y.date.localeCompare(x.date));
+  body=days.length?`<div class="activity-list">${days.map(d=>{const t=nutritionTotals(d);return `<article class="activity"><div><div class="eyebrow">${esc(pretty(d.date))}</div><div class="activity-title">${t.calories} kcal · ${t.protein}g protein${d.complete?'':' (so far)'}</div><div class="activity-meta">${d.meals.map(m=>esc(m.name)).join(' · ')}</div></div><div class="activity-right"><button class="button secondary small open-day" data-date="${d.date}">Open</button></div></article>`}).join('')}</div>`:'<div class="panel empty">No food logged yet.</div>';
+ }else if(activitiesTab==='labs'){
+  const cats=state.labTests?.categories||[];
+  body=`<p class="labs-note">Grouped by category for doctor review. Same test can appear in more than one category.</p>`+cats.map(cat=>`<section class="panel lab-category"><div class="panel-heading"><div><span class="eyebrow">LAB TESTS</span><h2>${esc(cat.title)}</h2></div></div>${cat.tests?.length?cat.tests.map(test=>{const latest=[...(test.results||[])].sort((x,y)=>y.date.localeCompare(x.date))[0];return `<article class="lab-test"><div class="lab-test-head"><div><strong>${esc(test.name)}</strong><small>${esc(test.unit||'')}${test.refLow!=null?` · ref ${test.refLow}–${test.refHigh}`:''}</small></div>${latest?`<div class="food-values"><strong>${latest.value} ${esc(test.unit||'')}</strong><span>${esc(pretty(latest.date))}</span></div>`:''}</div>${labChart(test)}${test.note?`<p class="small-muted">${esc(test.note)}</p>`:''}</article>`}).join(''):'<div class="lab-empty">No tests added yet</div>'}</section>`).join('');
+ }else{
+  const days=dayEntries();
+  body=days.length?`<div class="activity-list">${days.map(d=>`<article class="activity"><div><div class="eyebrow">${esc(pretty(d.date))}</div><div class="activity-title">${esc(daySummary(d))}</div></div><div class="activity-right"><button class="button secondary small open-day" data-date="${d.date}">Open</button></div></article>`).join('')}</div>`:`<div class="panel empty">No activities in ${selectedYear}.</div>`;
+ }
+ main.innerHTML=`<div class="page-head"><div><div class="eyebrow">YOUR HISTORY</div><h1>Activities</h1></div></div>${tabs}${body}`;
+ main.querySelectorAll('[data-activities-tab]').forEach(b=>b.onclick=()=>{activitiesTab=b.dataset.activitiesTab;renderActivities()});
+ main.querySelectorAll('.open-day').forEach(b=>b.addEventListener('click',()=>openDayView(b.dataset.date)));
 }
 
 function render(){if(!stateLoaded)return;renderWeekDots();if(view==='home')renderHome();else if(view==='calisthenics')renderCalisthenics();else if(view==='workout')renderWorkout();else if(view==='running'&&!runningFormOpen)renderRunningOverview();else if(view==='cycling'&&!cyclingFormOpen)renderCyclingOverview();else if(view==='running'||view==='cycling')renderEndurance(view);else if(view==='day')renderDayView();else renderActivities()}

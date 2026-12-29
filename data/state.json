@@ -4759,5 +4759,49 @@
         }
       ]
     }
-  ]
+  ],
+  "labTests": {
+    "categories": [
+      {
+        "id": "autoimmune",
+        "title": "Autoimmune",
+        "tests": []
+      },
+      {
+        "id": "blood",
+        "title": "Blood count",
+        "tests": []
+      },
+      {
+        "id": "liver",
+        "title": "Liver",
+        "tests": []
+      },
+      {
+        "id": "kidney",
+        "title": "Kidney",
+        "tests": []
+      },
+      {
+        "id": "thyroid",
+        "title": "Thyroid",
+        "tests": []
+      },
+      {
+        "id": "vitamins",
+        "title": "Vitamins & minerals",
+        "tests": []
+      },
+      {
+        "id": "hormones",
+        "title": "Hormones",
+        "tests": []
+      },
+      {
+        "id": "other",
+        "title": "Other",
+        "tests": []
+      }
+    ]
+  }
 }
