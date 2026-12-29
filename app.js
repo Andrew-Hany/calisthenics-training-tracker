@@ -760,6 +760,12 @@ function renderDayView(){const d=dayEntries().find(x=>x.date===selectedActivityD
   else{main.style.transform='';main.style.opacity=''}dragging=false};
 }
 
+function labStatus(test,value){
+ if(test.refLow==null||test.refHigh==null)return '';
+ const span=test.refHigh-test.refLow,edge=span*.1;
+ if(value<test.refLow)return 'Low';if(value>test.refHigh)return 'High';
+ if(value<test.refLow+edge||value>test.refHigh-edge)return 'Borderline';return 'Normal';
+}
 function labChart(test){
  const results=[...(test.results||[])].sort((x,y)=>x.date.localeCompare(y.date));
  if(!results.length)return `<div class="lab-empty">No results yet</div>`;
@@ -777,7 +783,7 @@ function renderActivities(){
   body=days.length?`<div class="activity-list">${days.map(d=>{const t=nutritionTotals(d);return `<article class="activity"><div><div class="eyebrow">${esc(pretty(d.date))}</div><div class="activity-title">${t.calories} kcal · ${t.protein}g protein${d.complete?'':' (so far)'}</div><div class="activity-meta">${d.meals.map(m=>esc(m.name)).join(' · ')}</div></div><div class="activity-right"><button class="button secondary small open-day" data-date="${d.date}">Open</button></div></article>`}).join('')}</div>`:'<div class="panel empty">No food logged yet.</div>';
  }else if(activitiesTab==='labs'){
   const cats=state.labTests?.categories||[];
-  body=`<p class="labs-note">Grouped by category for doctor review. Same test can appear in more than one category.</p>`+cats.map(cat=>`<section class="panel lab-category"><div class="panel-heading"><div><span class="eyebrow">LAB TESTS</span><h2>${esc(cat.title)}</h2></div></div>${cat.tests?.length?cat.tests.map(test=>{const latest=[...(test.results||[])].sort((x,y)=>y.date.localeCompare(x.date))[0];return `<article class="lab-test"><div class="lab-test-head"><div><strong>${esc(test.name)}</strong><small>${esc(test.unit||'')}${test.refLow!=null?` · ref ${test.refLow}–${test.refHigh}`:''}</small></div>${latest?`<div class="food-values"><strong>${latest.value} ${esc(test.unit||'')}</strong><span>${esc(pretty(latest.date))}</span></div>`:''}</div>${labChart(test)}${test.note?`<p class="small-muted">${esc(test.note)}</p>`:''}</article>`}).join(''):'<div class="lab-empty">No tests added yet</div>'}</section>`).join('');
+  body=`<p class="labs-note">Typical adult male ranges. Lab ranges vary — doctor interpretation first.</p>`+cats.map((cat,ci)=>`<details class="panel lab-category" ${ci===0?'open':''}><summary><span><span class="eyebrow">LAB TESTS</span><strong>${esc(cat.title)}</strong></span><span>${cat.tests?.length||0} tests</span></summary>${cat.tests?.length?cat.tests.map(test=>{const latest=[...(test.results||[])].sort((x,y)=>y.date.localeCompare(x.date))[0];return `<article class="lab-test"><div class="lab-test-head"><div><strong>${esc(test.name)}</strong><small>${esc(test.unit||'')}${test.refLow!=null?` · ref ${test.refLow}–${test.refHigh}`:''}</small></div>${latest?`<div class="food-values"><strong>${latest.value} ${esc(test.unit||'')}</strong><span>${esc(pretty(latest.date))} · ${labStatus(test,latest.value)}</span></div>`:''}</div>${labChart(test)}${test.note?`<p class="small-muted">${esc(test.note)}</p>`:''}</article>`}).join(''):'<div class="lab-empty">No tests added yet</div>'}</details>`).join('');
  }else{
   const days=dayEntries();
   body=days.length?`<div class="activity-list">${days.map(d=>`<article class="activity"><div><div class="eyebrow">${esc(pretty(d.date))}</div><div class="activity-title">${esc(daySummary(d))}</div></div><div class="activity-right"><button class="button secondary small open-day" data-date="${d.date}">Open</button></div></article>`).join('')}</div>`:`<div class="panel empty">No activities in ${selectedYear}.</div>`;

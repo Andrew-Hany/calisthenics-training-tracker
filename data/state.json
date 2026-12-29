@@ -4775,7 +4775,9 @@
                 "date": "2025-02-12",
                 "value": 2
               }
-            ]
+            ],
+            "refLow": 0,
+            "refHigh": 5
           },
           {
             "name": "B-ESR (Lasko)",
@@ -4786,7 +4788,9 @@
                 "date": "2025-02-12",
                 "value": 2
               }
-            ]
+            ],
+            "refLow": 0,
+            "refHigh": 15
           },
           {
             "name": "S-Rheumatoid factor",
@@ -4797,7 +4801,9 @@
                 "date": "2025-02-12",
                 "value": 7
               }
-            ]
+            ],
+            "refLow": 0,
+            "refHigh": 14
           },
           {
             "name": "S-ANA (nucleus antibodies)",
@@ -4808,7 +4814,9 @@
                 "date": "2025-02-12",
                 "value": 320
               }
-            ]
+            ],
+            "refLow": 0,
+            "refHigh": 80
           },
           {
             "name": "S-Citrulline peptide antibodies (anti-CCP)",
@@ -4819,7 +4827,9 @@
                 "date": "2025-02-12",
                 "value": 7
               }
-            ]
+            ],
+            "refLow": 0,
+            "refHigh": 7
           }
         ]
       },
@@ -4836,7 +4846,9 @@
                 "date": "2025-02-12",
                 "value": 122
               }
-            ]
+            ],
+            "refLow": 134,
+            "refHigh": 167
           },
           {
             "name": "B-Hematocrit",
@@ -4847,7 +4859,9 @@
                 "date": "2025-02-12",
                 "value": 39
               }
-            ]
+            ],
+            "refLow": 39,
+            "refHigh": 50
           },
           {
             "name": "B-Erythrocytes",
@@ -4858,7 +4872,9 @@
                 "date": "2025-02-12",
                 "value": 5.2
               }
-            ]
+            ],
+            "refLow": 4.25,
+            "refHigh": 5.7
           },
           {
             "name": "B-Leukocytes",
@@ -4869,7 +4885,9 @@
                 "date": "2025-02-12",
                 "value": 4.6
               }
-            ]
+            ],
+            "refLow": 3.4,
+            "refHigh": 8.2
           },
           {
             "name": "B-Platelets",
@@ -4880,7 +4898,9 @@
                 "date": "2025-02-12",
                 "value": 157
               }
-            ]
+            ],
+            "refLow": 150,
+            "refHigh": 360
           },
           {
             "name": "E-MCV",
@@ -4891,7 +4911,9 @@
                 "date": "2025-02-12",
                 "value": 76
               }
-            ]
+            ],
+            "refLow": 82,
+            "refHigh": 98
           },
           {
             "name": "E-MCH",
@@ -4902,7 +4924,9 @@
                 "date": "2025-02-12",
                 "value": 24
               }
-            ]
+            ],
+            "refLow": 27,
+            "refHigh": 33
           },
           {
             "name": "E-MCHC",
@@ -4913,7 +4937,9 @@
                 "date": "2025-02-12",
                 "value": 312
               }
-            ]
+            ],
+            "refLow": 320,
+            "refHigh": 360
           },
           {
             "name": "S-CRP",
@@ -4924,7 +4950,9 @@
                 "date": "2025-02-12",
                 "value": 2
               }
-            ]
+            ],
+            "refLow": 0,
+            "refHigh": 5
           },
           {
             "name": "B-ESR (Lasko)",
@@ -4935,7 +4963,9 @@
                 "date": "2025-02-12",
                 "value": 2
               }
-            ]
+            ],
+            "refLow": 0,
+            "refHigh": 15
           }
         ]
       },
@@ -4962,7 +4992,9 @@
                 "date": "2025-02-12",
                 "value": 1.4
               }
-            ]
+            ],
+            "refLow": 0.4,
+            "refHigh": 4.5
           }
         ]
       },
@@ -4989,7 +5021,9 @@
                 "date": "2025-02-12",
                 "value": 5
               }
-            ]
+            ],
+            "refLow": 4,
+            "refHigh": 6
           }
         ]
       }
