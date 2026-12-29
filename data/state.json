@@ -4725,14 +4725,16 @@
           "detail": "Grilled salmon + mashed potato, 312g",
           "calories": 520,
           "protein": 30,
-          "estimated": true
+          "estimated": true,
+          "image": "food-2026-12-28.svg"
         },
         {
           "name": "Chicken meal",
           "detail": "Chicken patty + potatoes, 270g",
           "calories": 450,
           "protein": 25,
-          "estimated": true
+          "estimated": true,
+          "image": "food-2026-12-28.svg"
         },
         {
           "name": "Caf\u00e9 au lait",
@@ -4752,7 +4754,8 @@
           "detail": "3 chicken fillets, rice, vegetables, sauce",
           "calories": 790,
           "protein": 88,
-          "estimated": true
+          "estimated": true,
+          "image": "food-2026-12-29.svg"
         }
       ]
     }
