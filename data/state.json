@@ -3030,6 +3030,29 @@
       "intervalPace": "",
       "best5kSeconds": 2034,
       "best10kSeconds": null
+    },
+    {
+      "id": "strava-run-2026-12-29-2045",
+      "date": "2026-12-29",
+      "distanceKm": 3.0,
+      "durationSeconds": 1142,
+      "avgPace": "6:21/km",
+      "avgHr": 169,
+      "restingHr": null,
+      "vo2max": null,
+      "route": "",
+      "effort": "Hard 7/10",
+      "notes": "Elevation gain 4 m, 218 active kcal, avg power 193 W, cadence 170 spm. Apple Watch 2.99 km, 19:05, HR 170.",
+      "bestPaces": {
+        "400m": "4:32/km",
+        "1/2 mile": "5:45/km",
+        "1K": "5:49/km",
+        "1 mile": "6:01/km"
+      },
+      "runType": "",
+      "intervalPace": "",
+      "best5kSeconds": null,
+      "best10kSeconds": null
     }
   ],
   "rides": [
