@@ -4714,5 +4714,47 @@
       "source": "Apple Health via Muse"
     }
   ],
-  "workbook": "data/calisthenics_training.xlsx"
+  "workbook": "data/calisthenics_training.xlsx",
+  "nutrition": [
+    {
+      "date": "2026-12-28",
+      "complete": false,
+      "meals": [
+        {
+          "name": "Salmon meal",
+          "detail": "Grilled salmon + mashed potato, 312g",
+          "calories": 520,
+          "protein": 30,
+          "estimated": true
+        },
+        {
+          "name": "Chicken meal",
+          "detail": "Chicken patty + potatoes, 270g",
+          "calories": 450,
+          "protein": 25,
+          "estimated": true
+        },
+        {
+          "name": "Caf\u00e9 au lait",
+          "detail": "Coffee with milk",
+          "calories": 45,
+          "protein": 2,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "complete": false,
+      "meals": [
+        {
+          "name": "Nordea lunch",
+          "detail": "3 chicken fillets, rice, vegetables, sauce",
+          "calories": 790,
+          "protein": 88,
+          "estimated": true
+        }
+      ]
+    }
+  ]
 }
