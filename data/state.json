@@ -2366,6 +2366,34 @@
         ]
       },
       "springs": {}
+    },
+    {
+      "date": "2026-12-29",
+      "day": 2,
+      "form": "",
+      "discomfort": "",
+      "notes": "Mobility so far.",
+      "sets": {
+        "d2e11": [
+          6,
+          6
+        ],
+        "d2e9": [
+          {
+            "left": 6,
+            "right": 6
+          },
+          {
+            "left": 7,
+            "right": 7
+          }
+        ],
+        "d2e10": [
+          5,
+          6
+        ]
+      },
+      "springs": {}
     }
   ],
   "runs": [
