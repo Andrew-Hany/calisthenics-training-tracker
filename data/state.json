@@ -4763,6 +4763,13 @@
           "calories": 0,
           "protein": 0,
           "estimated": false
+        },
+        {
+          "name": "Banana",
+          "detail": "Before run",
+          "calories": 105,
+          "protein": 1,
+          "estimated": true
         }
       ]
     }
