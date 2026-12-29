@@ -4781,7 +4781,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 3
+            "refHigh": 3,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "B-ESR (Lasko)",
@@ -4798,7 +4799,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 15
+            "refHigh": 15,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "S-Rheumatoid factor",
@@ -4811,7 +4813,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 14
+            "refHigh": 14,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "S-ANA (nucleus antibodies)",
@@ -4824,7 +4827,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 80
+            "refHigh": 80,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "S-Citrulline peptide antibodies (anti-CCP)",
@@ -4837,7 +4841,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 7
+            "refHigh": 7,
+            "rangeNote": "Reference range from your lab report, man age 26"
           }
         ]
       },
@@ -4864,7 +4869,8 @@
               }
             ],
             "refLow": 134,
-            "refHigh": 167
+            "refHigh": 167,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "B-Hematocrit",
@@ -4881,7 +4887,8 @@
               }
             ],
             "refLow": 39,
-            "refHigh": 50
+            "refHigh": 50,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "B-Erythrocytes",
@@ -4898,7 +4905,8 @@
               }
             ],
             "refLow": 4.25,
-            "refHigh": 5.7
+            "refHigh": 5.7,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "B-Leukocytes",
@@ -4919,7 +4927,8 @@
               }
             ],
             "refLow": 3.4,
-            "refHigh": 8.2
+            "refHigh": 8.2,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "B-Platelets",
@@ -4932,7 +4941,8 @@
               }
             ],
             "refLow": 150,
-            "refHigh": 360
+            "refHigh": 360,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "E-MCV",
@@ -4953,7 +4963,8 @@
               }
             ],
             "refLow": 82,
-            "refHigh": 98
+            "refHigh": 98,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "E-MCH",
@@ -4974,7 +4985,8 @@
               }
             ],
             "refLow": 27,
-            "refHigh": 33
+            "refHigh": 33,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "E-MCHC",
@@ -4987,7 +4999,8 @@
               }
             ],
             "refLow": 320,
-            "refHigh": 360
+            "refHigh": 360,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "S-CRP",
@@ -5004,7 +5017,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 3
+            "refHigh": 3,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "B-ESR (Lasko)",
@@ -5021,7 +5035,8 @@
               }
             ],
             "refLow": 0,
-            "refHigh": 15
+            "refHigh": 15,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "E-RDW",
@@ -5034,7 +5049,8 @@
                 "date": "2026-11-09",
                 "value": 14
               }
-            ]
+            ],
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "fS-Iron",
@@ -5047,7 +5063,8 @@
                 "date": "2025-05-22",
                 "value": 20
               }
-            ]
+            ],
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "fS-Transferrin",
@@ -5060,7 +5077,8 @@
                 "date": "2025-05-22",
                 "value": 2.8
               }
-            ]
+            ],
+            "rangeNote": "Reference range from your lab report, man age 26"
           }
         ]
       },
@@ -5093,7 +5111,8 @@
               }
             ],
             "refLow": 0.27,
-            "refHigh": 4.2
+            "refHigh": 4.2,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "S-Free T4",
@@ -5106,7 +5125,8 @@
                 "date": "2026-11-09",
                 "value": 18.4
               }
-            ]
+            ],
+            "rangeNote": "Reference range from your lab report, man age 26"
           }
         ]
       },
@@ -5125,7 +5145,8 @@
                 "date": "2025-05-22",
                 "value": 20
               }
-            ]
+            ],
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "fS-Transferrin",
@@ -5138,7 +5159,8 @@
                 "date": "2025-05-22",
                 "value": 2.8
               }
-            ]
+            ],
+            "rangeNote": "Reference range from your lab report, man age 26"
           }
         ]
       },
@@ -5162,7 +5184,8 @@
               }
             ],
             "refLow": 4,
-            "refHigh": 6
+            "refHigh": 6,
+            "rangeNote": "Reference range from your lab report, man age 26"
           },
           {
             "name": "B-HbA1c",
@@ -5175,7 +5198,8 @@
                 "date": "2026-11-09",
                 "value": 36
               }
-            ]
+            ],
+            "rangeNote": "Reference range from your lab report, man age 26"
           }
         ]
       }
