@@ -788,7 +788,7 @@ function renderActivities(){
   const days=dayEntries();
   body=days.length?`<div class="activity-list">${days.map(d=>`<article class="activity"><div><div class="eyebrow">${esc(pretty(d.date))}</div><div class="activity-title">${esc(daySummary(d))}</div></div><div class="activity-right"><button class="button secondary small open-day" data-date="${d.date}">Open</button></div></article>`).join('')}</div>`:`<div class="panel empty">No activities in ${selectedYear}.</div>`;
  }
- main.innerHTML=`<div class="page-head"><div><div class="eyebrow">YOUR HISTORY</div><h1>Activities</h1></div></div>${tabs}${body}`;
+ main.innerHTML=`<div class="page-head"><div><div class="eyebrow">YOUR HISTORY</div><h1>History</h1></div></div>${tabs}${body}`;
  main.querySelectorAll('[data-activities-tab]').forEach(b=>b.onclick=()=>{activitiesTab=b.dataset.activitiesTab;history.replaceState(null,'','#/'+(activitiesTab==='labs'?'labtest':'activities'));renderActivities()});
  main.querySelectorAll('.open-day').forEach(b=>b.addEventListener('click',()=>openDayView(b.dataset.date)));
 }
