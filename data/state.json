@@ -4772,13 +4772,6 @@
           "estimated": true
         },
         {
-          "name": "Eggs in butter",
-          "detail": "2 eggs + butter",
-          "calories": 270,
-          "protein": 12,
-          "estimated": true
-        },
-        {
           "name": "Protein yogurt",
           "detail": "1/4 tub \u00b7 100g",
           "calories": 80,
@@ -4790,6 +4783,20 @@
           "detail": "2 + small piece",
           "calories": 230,
           "protein": 7,
+          "estimated": true
+        },
+        {
+          "name": "Eggs",
+          "detail": "2 eggs",
+          "calories": 140,
+          "protein": 12,
+          "estimated": true
+        },
+        {
+          "name": "Butter",
+          "detail": "For eggs",
+          "calories": 130,
+          "protein": 0,
           "estimated": true
         }
       ]
