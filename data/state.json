@@ -4756,6 +4756,13 @@
           "protein": 88,
           "estimated": true,
           "image": "food-2026-12-29.svg"
+        },
+        {
+          "name": "Vitamin D chewable",
+          "detail": "25 \u00b5g \u00b7 strawberry & raspberry",
+          "calories": 0,
+          "protein": 0,
+          "estimated": false
         }
       ]
     }
