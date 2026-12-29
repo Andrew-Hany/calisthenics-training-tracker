@@ -4770,6 +4770,27 @@
           "calories": 105,
           "protein": 1,
           "estimated": true
+        },
+        {
+          "name": "Eggs in butter",
+          "detail": "2 eggs + butter",
+          "calories": 270,
+          "protein": 12,
+          "estimated": true
+        },
+        {
+          "name": "Protein yogurt",
+          "detail": "1/4 tub \u00b7 100g",
+          "calories": 80,
+          "protein": 10,
+          "estimated": false
+        },
+        {
+          "name": "Tortilla wraps",
+          "detail": "2 + small piece",
+          "calories": 230,
+          "protein": 7,
+          "estimated": true
         }
       ]
     }
