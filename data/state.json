@@ -4765,12 +4765,179 @@
       {
         "id": "autoimmune",
         "title": "Autoimmune",
-        "tests": []
+        "tests": [
+          {
+            "name": "S-CRP",
+            "unit": "mg/l",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "name": "B-ESR (Lasko)",
+            "unit": "mm/h",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "name": "S-Rheumatoid factor",
+            "unit": "IU/ml",
+            "note": "<7 \u00b7 Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "name": "S-ANA (nucleus antibodies)",
+            "unit": "titre",
+            "note": "Anti-centriole antibodies detected. Statement in report: sometimes found in systemic sclerosis/scleroderma and may be associated with pulmonary arterial hypertension in this context.",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "name": "S-Citrulline peptide antibodies (anti-CCP)",
+            "unit": "U/ml",
+            "note": "<7 \u00b7 Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 7
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "blood",
         "title": "Blood count",
-        "tests": []
+        "tests": [
+          {
+            "name": "B-Hemoglobin",
+            "unit": "g/l",
+            "note": "Not normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 122
+              }
+            ]
+          },
+          {
+            "name": "B-Hematocrit",
+            "unit": "%",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 39
+              }
+            ]
+          },
+          {
+            "name": "B-Erythrocytes",
+            "unit": "E12/l",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 5.2
+              }
+            ]
+          },
+          {
+            "name": "B-Leukocytes",
+            "unit": "E9/l",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 4.6
+              }
+            ]
+          },
+          {
+            "name": "B-Platelets",
+            "unit": "E9/l",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 157
+              }
+            ]
+          },
+          {
+            "name": "E-MCV",
+            "unit": "fl",
+            "note": "Not normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "name": "E-MCH",
+            "unit": "pg",
+            "note": "Not normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 24
+              }
+            ]
+          },
+          {
+            "name": "E-MCHC",
+            "unit": "g/l",
+            "note": "Not normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 312
+              }
+            ]
+          },
+          {
+            "name": "S-CRP",
+            "unit": "mg/l",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "name": "B-ESR (Lasko)",
+            "unit": "mm/h",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 2
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "liver",
@@ -4785,7 +4952,19 @@
       {
         "id": "thyroid",
         "title": "Thyroid",
-        "tests": []
+        "tests": [
+          {
+            "name": "S-TSH (thyrotropin)",
+            "unit": "mU/l",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 1.4
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "vitamins",
@@ -4800,7 +4979,19 @@
       {
         "id": "other",
         "title": "Other",
-        "tests": []
+        "tests": [
+          {
+            "name": "fP-Glucose",
+            "unit": "mmol/l",
+            "note": "Normal",
+            "results": [
+              {
+                "date": "2025-02-12",
+                "value": 5
+              }
+            ]
+          }
+        ]
       }
     ]
   }
