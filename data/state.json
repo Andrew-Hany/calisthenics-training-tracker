@@ -4774,10 +4774,14 @@
               {
                 "date": "2025-02-12",
                 "value": 2
+              },
+              {
+                "date": "2026-11-09",
+                "value": 1.6
               }
             ],
             "refLow": 0,
-            "refHigh": 5
+            "refHigh": 3
           },
           {
             "name": "B-ESR (Lasko)",
@@ -4787,6 +4791,10 @@
               {
                 "date": "2025-02-12",
                 "value": 2
+              },
+              {
+                "date": "2026-11-09",
+                "value": 10
               }
             ],
             "refLow": 0,
@@ -4845,6 +4853,14 @@
               {
                 "date": "2025-02-12",
                 "value": 122
+              },
+              {
+                "date": "2026-11-09",
+                "value": 128
+              },
+              {
+                "date": "2025-05-22",
+                "value": 129
               }
             ],
             "refLow": 134,
@@ -4858,6 +4874,10 @@
               {
                 "date": "2025-02-12",
                 "value": 39
+              },
+              {
+                "date": "2026-11-09",
+                "value": 41
               }
             ],
             "refLow": 39,
@@ -4871,6 +4891,10 @@
               {
                 "date": "2025-02-12",
                 "value": 5.2
+              },
+              {
+                "date": "2026-11-09",
+                "value": 5.44
               }
             ],
             "refLow": 4.25,
@@ -4884,6 +4908,14 @@
               {
                 "date": "2025-02-12",
                 "value": 4.6
+              },
+              {
+                "date": "2026-11-09",
+                "value": 4.8
+              },
+              {
+                "date": "2025-05-22",
+                "value": 4.8
               }
             ],
             "refLow": 3.4,
@@ -4910,6 +4942,14 @@
               {
                 "date": "2025-02-12",
                 "value": 76
+              },
+              {
+                "date": "2026-11-09",
+                "value": 74
+              },
+              {
+                "date": "2025-05-22",
+                "value": 76
               }
             ],
             "refLow": 82,
@@ -4922,6 +4962,14 @@
             "results": [
               {
                 "date": "2025-02-12",
+                "value": 24
+              },
+              {
+                "date": "2026-11-09",
+                "value": 24
+              },
+              {
+                "date": "2025-05-22",
                 "value": 24
               }
             ],
@@ -4949,10 +4997,14 @@
               {
                 "date": "2025-02-12",
                 "value": 2
+              },
+              {
+                "date": "2026-11-09",
+                "value": 1.6
               }
             ],
             "refLow": 0,
-            "refHigh": 5
+            "refHigh": 3
           },
           {
             "name": "B-ESR (Lasko)",
@@ -4962,10 +5014,53 @@
               {
                 "date": "2025-02-12",
                 "value": 2
+              },
+              {
+                "date": "2026-11-09",
+                "value": 10
               }
             ],
             "refLow": 0,
             "refHigh": 15
+          },
+          {
+            "name": "E-RDW",
+            "unit": "%",
+            "refLow": 0,
+            "refHigh": 14,
+            "note": "",
+            "results": [
+              {
+                "date": "2026-11-09",
+                "value": 14
+              }
+            ]
+          },
+          {
+            "name": "fS-Iron",
+            "unit": "umol/l",
+            "refLow": 9,
+            "refHigh": 34,
+            "note": "",
+            "results": [
+              {
+                "date": "2025-05-22",
+                "value": 20
+              }
+            ]
+          },
+          {
+            "name": "fS-Transferrin",
+            "unit": "g/l",
+            "refLow": 1.7,
+            "refHigh": 3.1,
+            "note": "",
+            "results": [
+              {
+                "date": "2025-05-22",
+                "value": 2.8
+              }
+            ]
           }
         ]
       },
@@ -4991,17 +5086,61 @@
               {
                 "date": "2025-02-12",
                 "value": 1.4
+              },
+              {
+                "date": "2026-11-09",
+                "value": 1.65
               }
             ],
-            "refLow": 0.4,
-            "refHigh": 4.5
+            "refLow": 0.27,
+            "refHigh": 4.2
+          },
+          {
+            "name": "S-Free T4",
+            "unit": "pmol/l",
+            "refLow": 11,
+            "refHigh": 22,
+            "note": "",
+            "results": [
+              {
+                "date": "2026-11-09",
+                "value": 18.4
+              }
+            ]
           }
         ]
       },
       {
         "id": "vitamins",
         "title": "Vitamins & minerals",
-        "tests": []
+        "tests": [
+          {
+            "name": "fS-Iron",
+            "unit": "umol/l",
+            "refLow": 9,
+            "refHigh": 34,
+            "note": "",
+            "results": [
+              {
+                "date": "2025-05-22",
+                "value": 20
+              }
+            ]
+          },
+          {
+            "name": "fS-Transferrin",
+            "unit": "g/l",
+            "refLow": 1.7,
+            "refHigh": 3.1,
+            "note": "",
+            "results": [
+              {
+                "date": "2025-05-22",
+                "value": 2.8
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "hormones",
@@ -5024,6 +5163,19 @@
             ],
             "refLow": 4,
             "refHigh": 6
+          },
+          {
+            "name": "B-HbA1c",
+            "unit": "mmol/mol",
+            "refLow": 20,
+            "refHigh": 42,
+            "note": "",
+            "results": [
+              {
+                "date": "2026-11-09",
+                "value": 36
+              }
+            ]
           }
         ]
       }
