@@ -4909,6 +4909,48 @@
           "protein": 63,
           "estimated": true,
           "image": "food-2026-12-30.svg"
+        },
+        {
+          "name": "Eggs",
+          "detail": "2 eggs",
+          "calories": 140,
+          "protein": 12,
+          "estimated": true
+        },
+        {
+          "name": "Butter",
+          "detail": "About 6g \u00b7 for eggs",
+          "calories": 45,
+          "protein": 0,
+          "estimated": true
+        },
+        {
+          "name": "Tortilla wraps",
+          "detail": "3 wraps",
+          "calories": 315,
+          "protein": 9,
+          "estimated": false
+        },
+        {
+          "name": "Chicken slice",
+          "detail": "1 slice \u00b7 about 15g",
+          "calories": 15,
+          "protein": 3,
+          "estimated": true
+        },
+        {
+          "name": "Protein yogurt",
+          "detail": "1/4 tub \u00b7 100g",
+          "calories": 80,
+          "protein": 10,
+          "estimated": false
+        },
+        {
+          "name": "Vitamin D chewable",
+          "detail": "25 \u00b5g",
+          "calories": 0,
+          "protein": 0,
+          "estimated": false
         }
       ]
     }
