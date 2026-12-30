@@ -4897,6 +4897,20 @@
           "estimated": true
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "complete": false,
+      "meals": [
+        {
+          "name": "Nordea lunch",
+          "detail": "2 flounder pieces, soy lasagne, prawn sauce, salad, pineapple, vegetables",
+          "calories": 1450,
+          "protein": 63,
+          "estimated": true,
+          "image": "food-2026-12-30.svg"
+        }
+      ]
     }
   ],
   "labTests": {
