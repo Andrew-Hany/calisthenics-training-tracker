@@ -4964,6 +4964,27 @@
           "calories": 80,
           "protein": 10,
           "estimated": false
+        },
+        {
+          "name": "Eggs",
+          "detail": "2 eggs \u00b7 breakfast",
+          "calories": 140,
+          "protein": 12,
+          "estimated": true
+        },
+        {
+          "name": "Butter",
+          "detail": "About 10g \u00b7 for eggs",
+          "calories": 72,
+          "protein": 0,
+          "estimated": true
+        },
+        {
+          "name": "Tortilla wraps",
+          "detail": "2.5 wraps",
+          "calories": 263,
+          "protein": 8,
+          "estimated": false
         }
       ]
     }
