@@ -4953,6 +4953,19 @@
           "estimated": false
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "complete": false,
+      "meals": [
+        {
+          "name": "Protein yogurt",
+          "detail": "1/4 tub \u00b7 100g \u00b7 breakfast",
+          "calories": 80,
+          "protein": 10,
+          "estimated": false
+        }
+      ]
     }
   ],
   "labTests": {
