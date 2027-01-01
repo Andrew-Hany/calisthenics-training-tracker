@@ -4971,6 +4971,13 @@
           "calories": 315,
           "protein": 9,
           "estimated": false
+        },
+        {
+          "name": "Vitamin D",
+          "detail": "25 \u00b5g chewable",
+          "calories": 0,
+          "protein": 0,
+          "estimated": false
         }
       ]
     }
