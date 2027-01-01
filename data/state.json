@@ -4953,6 +4953,26 @@
           "estimated": false
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "complete": false,
+      "meals": [
+        {
+          "name": "Tuna",
+          "detail": "1 can, about 145g drained",
+          "calories": 122,
+          "protein": 23,
+          "estimated": true
+        },
+        {
+          "name": "Tortilla wraps",
+          "detail": "3 wraps",
+          "calories": 315,
+          "protein": 9,
+          "estimated": false
+        }
+      ]
     }
   ],
   "labTests": {
